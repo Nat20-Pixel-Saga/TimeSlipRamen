@@ -6,7 +6,18 @@ history or folklore behind. Everything is rendered in Python: the pixel art, the
 characters, the on-screen fact and word cards, and the original lo-fi music.
 
 **Season 1 · Rainy Nights** runs from Monday 16 November to Sunday 13 December 2026:
-12 episodes (Mon, Wed, Fri at 17:00 CET), 28 Shorts (every day at 19:00) and a channel trailer (Sat 14 Nov).
+12 episodes (Mon, Wed, Fri at 17:00 CET), 28 Shorts (every day at 19:00) and a channel trailer (planned for Sat 14 Nov,
+published Mon 16 Nov 12:00).
+
+**Uploads are automatic** (since 15 Nov 2026) on the channel [@TimeslipRamenShop](https://www.youtube.com/@TimeslipRamenShop)
+(the former Nat20 Pixels Saga channel, renamed). The uploader in
+[Nat20-Pixel-Saga](https://github.com/Nat20-Pixel-Saga/Nat20-Pixel-Saga) (`scripts/youtube_upload.py`, series `tsr-s1`
+in `production/youtube.json`, nightly workflow `youtube`) reads [`docs/upload-schedule.json`](docs/upload-schedule.json)
+from this repository's `main` branch and downloads each video and thumbnail from the releases below: it schedules
+every upload at its planned time, 3 a night, days ahead, with its title (A), description and playlists (it created
+the four playlists on the channel). A change to the schedule (title, description, time, file) takes effect for
+uploads not made yet; once a video is up, change it in YouTube Studio. Still by hand in Studio: the channel trailer
+for new visitors, each Short's Related video, pinned comments and the A/B tests (`title_b`, `*-thumb-B.png`).
 
 - **Finished videos and thumbnails** are attached to the [Releases](../../releases): `channel-kit`, `week-1` … `week-4`.
 - **What to upload, when, with which titles (A and B), descriptions, pinned comments and playlists:**
