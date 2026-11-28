@@ -37,8 +37,14 @@ def seigaiha(w, h, c1=(30, 34, 66), c2=(44, 52, 96), c3=(60, 70, 120)):
 
 
 class Framer:
-    def __init__(self, tl, fmt, words, facts, plan, hook=None, cam=None, subject=None):
+    def __init__(self, tl, fmt, words, facts, plan, hook=None, cam=None, subject=None, tail=0.0, outro=None):
         self.tl, self.fmt, self.plan, self.hook, self.subject = tl, fmt, plan, hook, subject
+        self.tail, self.outro = tail, outro
+        if tail > 0:
+            # the end card holds the pose of the last line (heads still turned to whoever spoke), mouths closed
+            a_, b_ = plan[-1]
+            ends = [ln['t1'] for ln in tl.lines if a_ <= ln['t0'] < b_]
+            self.hold_t = (max(ends) - 0.05) if ends else b_ - 0.1
         self.shop = Shop(tl.cast)
         self.ov = Overlay(fmt, tl.cast, words, facts, tl.meta)
         self.cam = cam
@@ -70,7 +76,10 @@ class Framer:
             t = self.src_time(to)
             sx = tl._xof(self.subject, t) if self.subject else None
             s0 = sx if sx is not None else subj
-            ln = next((l for l in tl.lines if l['t0'] - 0.3 <= t < l['t1']), None)
+            wend = self.plan[min(len(self.plan) - 1, sum(1 for c in self.cum[1:-1] if c <= to))][1]
+            # a line that starts after this window ends is not in the Short: don't pan towards its speaker
+            ln = next((l for l in tl.lines if l['t0'] - 0.3 <= t < l['t1'] and (self.tail <= 0 or l['t0'] < wend)),
+                      None)
             if ln:
                 xa = tl._xof(ln['who'], t)
                 xb = tl._xof(ln['to'], t) if ln.get('to') else None
@@ -105,9 +114,20 @@ class Framer:
         return self.plan[-1][1]
 
     def frame(self, to):
-        t = self.src_time(to)
-        st = self.tl.state(t)
-        world = self.shop.render(st, t)
+        hold = self.tail > 0 and to >= self.cum[-1]
+        if hold:
+            # the end card: the scene holds just after the last line (rain, steam and tails keep moving)
+            t = self.hold_t
+            st = self.tl.state(t)
+            quiet = [dict(c, mouth=0) for c in st.get('chars', [])]
+            st = dict(st, line=None, cards=[], chars=quiet)
+            if isinstance(st.get('haru'), dict):
+                st['haru'] = dict(st['haru'], mouth=0)
+            world = self.shop.render(st, self.plan[-1][1] + (to - self.cum[-1]))
+        else:
+            t = self.src_time(to)
+            st = self.tl.state(t)
+            world = self.shop.render(st, t)
         w8 = (world * 255 + 0.5).astype(np.uint8)
         if self.fmt == 'landscape':
             up = np.repeat(np.repeat(w8, 2, 0), 2, 1)
@@ -122,7 +142,8 @@ class Framer:
         ha = 0.0
         if self.hook and to < 3.0:
             ha = 1.0 if to < 2.6 else (3.0 - to) / 0.4
-        ui = self.ov.draw(st, t, hook=self.hook, hook_a=ha)
+        oa = min(1.0, (to - self.cum[-1]) / 0.25) if hold else 0.0
+        ui = self.ov.draw(st, t, hook=self.hook, hook_a=ha, outro=self.outro, outro_a=oa)
         return composite(out, ui)
 
 
@@ -139,7 +160,7 @@ _JOB = {}
 def _worker(k, f0, f1, path):
     j = _JOB
     fr = Framer(j['tl'], j['fmt'], j['words'], j['facts'], j['plan'], j.get('hook'), j.get('cam'),
-                j.get('subject'))
+                j.get('subject'), j.get('tail', 0.0), j.get('outro'))
     W_, H_ = (640, 360) if j['fmt'] == 'landscape' else (360, 640)
     OW, OH = W_ * 3, H_ * 3
     tmp = path[:-4] + '.tmp.mp4'
@@ -170,19 +191,19 @@ def loudnorm(wav, target):
 
 
 def render(tl, out_path, fmt, words, facts, plan, music, music_start=0.0, music_at=0.0, hook=None, cam=None, subject=None,
-           workers=2, crf=20, preset='veryfast', target_lufs=-16, log=print, seed=1):
+           workers=2, crf=20, preset='veryfast', target_lufs=-16, log=print, seed=1, tail=0.0, outro=None):
     os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
     base = out_path[:-4]
     t0 = time.time()
-    total = sum(b - a for a, b in plan)
+    total = sum(b - a for a, b in plan) + tail
     n = int(round(total * FPS))
-    st = A.mix_plan(tl, plan, music, music_start=music_start, music_at=music_at, seed=seed)
+    st = A.mix_plan(tl, plan, music, music_start=music_start, music_at=music_at, seed=seed, tail=tail)
     wav = base + '.wav'
     A.write_wav(wav, st)
     log(f'  audio {total:.1f}s in {time.time() - t0:.0f}s')
     _JOB.clear()
     _JOB.update(tl=tl, fmt=fmt, words=words, facts=facts, plan=plan, hook=hook, cam=cam, subject=subject, crf=crf,
-                preset=preset)
+                preset=preset, tail=tail, outro=outro)
     nseg = max(1, workers)
     bounds = [int(n * k / nseg) for k in range(nseg + 1)]
     parts = [f'{base}.part{k}.mp4' for k in range(nseg)]
@@ -213,7 +234,8 @@ def render(tl, out_path, fmt, words, facts, plan, music, music_start=0.0, music_
     return out_path
 
 
-def still(tl, t, fmt, words, facts, cam=None, hook=None, subject=None, plan=None, to=None):
+def still(tl, t, fmt, words, facts, cam=None, hook=None, subject=None, plan=None, to=None, tail=0.0, outro=None):
     """One frame. For Shorts pass plan= and to= (output time) to see the moving camera."""
-    fr = Framer(tl, fmt, words, facts, plan or [(t, t + 1)], hook=hook, cam=cam, subject=subject)
+    fr = Framer(tl, fmt, words, facts, plan or [(t, t + 1)], hook=hook, cam=cam, subject=subject, tail=tail,
+                outro=outro)
     return Image.fromarray(fr.frame(0.0 if to is None else to))

@@ -35,14 +35,16 @@ def episode(n, out, workers, limit=None):
 def short(n, out, workers):
     sh = SH.by_number(n)
     tl = load_episode(sh['ep'])
-    plan = tl.short_windows(n)
+    plan = SH.short_plan(tl, n)
+    out_card = SH.outro(n)
     st = tl._state_of(sh['who'], plan[0][0] + 0.01)
     cam = sh.get('cam') or (st['x'] if st else 220)
     music = [sh.get('music') or tl.meta['music'][0]]
     start = (n * 37) % max(10, int(track_length(music[0]) - 70))
     path = os.path.join(out, f'timeslip-ramen-short{n:02d}.mp4')
     render(tl, path, 'short', WORDS, FACTS, plan, music, music_start=start, music_at=0.0, hook=sh['hook'], cam=cam,
-           subject=sh['who'], workers=workers, target_lufs=-15, seed=100 + n)
+           subject=sh['who'], workers=workers, target_lufs=-15, seed=100 + n,
+           tail=SH.OUTRO_S if out_card else 0.0, outro=out_card)
     return path
 
 

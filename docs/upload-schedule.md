@@ -602,7 +602,7 @@ From Episode 6, "The thunder god wants your belly button". The full episode is o
 
 ### Sat 28 Nov 19:00 · short13
 
-- File: `timeslip-ramen-short13.mp4` (release `week-2`), 0:29
+- File: `timeslip-ramen-short13.mp4` (release `week-2`), 0:32
 - Title: Cover your belly button!
 - Thumbnail: `timeslip-ramen-short13-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "Cover your belly button"; link the related video: ep06
@@ -621,7 +621,7 @@ From Episode 6, "The thunder god wants your belly button". The full episode is o
 
 ### Sun 29 Nov 19:00 · short14
 
-- File: `timeslip-ramen-short14.mp4` (release `week-2`), 0:29
+- File: `timeslip-ramen-short14.mp4` (release `week-2`), 0:32
 - Title: Only some people can see her
 - Thumbnail: `timeslip-ramen-short14-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:21.5 (same picture, with the dialogue box)
 - On-screen hook: "Who can see her?"; link the related video: ep06
@@ -678,7 +678,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Mon 30 Nov 19:00 · short15
 
-- File: `timeslip-ramen-short15.mp4` (release `week-3`), 0:45
+- File: `timeslip-ramen-short15.mp4` (release `week-3`), 0:48
 - Title: A fox asks Abe no Seimei how to turn human
 - Thumbnail: `timeslip-ramen-short15-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:05.0 (same picture, with the dialogue box)
 - On-screen hook: "His mother was a fox"; link the related video: ep07
@@ -697,7 +697,7 @@ From Episode 7, "Japan's greatest wizard. His mother was a fox.". The full episo
 
 ### Tue 01 Dec 19:00 · short16
 
-- File: `timeslip-ramen-short16.mp4` (release `week-3`), 0:40
+- File: `timeslip-ramen-short16.mp4` (release `week-3`), 0:30
 - Title: He started at 55 and walked 35,000 km
 - Thumbnail: `timeslip-ramen-short16-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "Started at 55"; link the related video: ep07
@@ -757,7 +757,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Wed 02 Dec 19:00 · short17
 
-- File: `timeslip-ramen-short17.mp4` (release `week-3`), 0:31
+- File: `timeslip-ramen-short17.mp4` (release `week-3`), 0:24
 - Title: Murasaki Shikibu vs Sei Shōnagon
 - Thumbnail: `timeslip-ramen-short17-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:11.8 (same picture, with the dialogue box)
 - On-screen hook: "Rivals since 1000 AD"; link the related video: ep08
@@ -776,7 +776,7 @@ From Episode 8, "Japan's oldest rivalry, two stools apart". The full episode is 
 
 ### Thu 03 Dec 19:00 · short18
 
-- File: `timeslip-ramen-short18.mp4` (release `week-3`), 0:24
+- File: `timeslip-ramen-short18.mp4` (release `week-3`), 0:27
 - Title: Two famous writers, opposite essay advice
 - Thumbnail: `timeslip-ramen-short18-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:05.6 (same picture, with the dialogue box)
 - On-screen hook: "Need essay advice?"; link the related video: ep08
@@ -835,7 +835,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Fri 04 Dec 19:00 · short19
 
-- File: `timeslip-ramen-short19.mp4` (release `week-3`), 0:42
+- File: `timeslip-ramen-short19.mp4` (release `week-3`), 0:45
 - Title: He's on the 10,000 yen note (and didn't know)
 - Thumbnail: `timeslip-ramen-short19-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:07.0 (same picture, with the dialogue box)
 - On-screen hook: "Is that... me?"; link the related video: ep09
@@ -857,7 +857,7 @@ From Episode 9, "The people on your money came in for ramen". The full episode i
 
 ### Sat 05 Dec 19:00 · short20
 
-- File: `timeslip-ramen-short20.mp4` (release `week-3`), 0:38
+- File: `timeslip-ramen-short20.mp4` (release `week-3`), 0:41
 - Title: She crossed the ocean to study. Age six.
 - Thumbnail: `timeslip-ramen-short20-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "Is there a 5,000?"; link the related video: ep09
@@ -876,7 +876,7 @@ From Episode 9, "The people on your money came in for ramen". The full episode i
 
 ### Sun 06 Dec 19:00 · short21
 
-- File: `timeslip-ramen-short21.mp4` (release `week-3`), 0:26
+- File: `timeslip-ramen-short21.mp4` (release `week-3`), 0:29
 - Title: The 1,000-yen doctor inspected my kitchen
 - Thumbnail: `timeslip-ramen-short21-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "And the thousand?"; link the related video: ep09
@@ -942,7 +942,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Mon 07 Dec 19:00 · short22
 
-- File: `timeslip-ramen-short22.mp4` (release `week-4`), 0:49
+- File: `timeslip-ramen-short22.mp4` (release `week-4`), 0:52
 - Title: It was snowing. She asked for something colder
 - Thumbnail: `timeslip-ramen-short22-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "Something cold, please"; link the related video: ep10
@@ -962,7 +962,7 @@ From Episode 10, "The Snow Woman wants it colder". The full episode is on the ch
 
 ### Tue 08 Dec 19:00 · short23
 
-- File: `timeslip-ramen-short23.mp4` (release `week-4`), 0:38
+- File: `timeslip-ramen-short23.mp4` (release `week-4`), 0:41
 - Title: The god students pray to before exams
 - Thumbnail: `timeslip-ramen-short23-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:06.1 (same picture, with the dialogue box)
 - On-screen hook: "The god of exams"; link the related video: ep10
@@ -1020,7 +1020,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Wed 09 Dec 19:00 · short24
 
-- File: `timeslip-ramen-short24.mp4` (release `week-4`), 0:33
+- File: `timeslip-ramen-short24.mp4` (release `week-4`), 0:36
 - Title: A baku ate her exam nightmare. Crunchy.
 - Thumbnail: `timeslip-ramen-short24-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:22.2 (same picture, with the dialogue box)
 - On-screen hook: "It eats nightmares"; link the related video: ep11
@@ -1039,7 +1039,7 @@ From Episode 11, "It ate her nightmare". The full episode is on the channel.
 
 ### Thu 10 Dec 19:00 · short25
 
-- File: `timeslip-ramen-short25.mp4` (release `week-4`), 0:36
+- File: `timeslip-ramen-short25.mp4` (release `week-4`), 0:39
 - Title: Hattori Hanzō is NOT a ninja
 - Thumbnail: `timeslip-ramen-short25-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "NOT a ninja"; link the related video: ep11
@@ -1106,7 +1106,7 @@ Music: original, generated for the channel. Facts checked November 2026; correct
 
 ### Fri 11 Dec 19:00 · short26
 
-- File: `timeslip-ramen-short26.mp4` (release `week-4`), 0:42
+- File: `timeslip-ramen-short26.mp4` (release `week-4`), 0:45
 - Title: A samurai orders 47 bowls of ramen to go
 - Thumbnail: `timeslip-ramen-short26-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "47 bowls. To go."; link the related video: ep12
@@ -1125,7 +1125,7 @@ From Episode 12, "Forty-seven bowls to go (season finale)". The full episode is 
 
 ### Sat 12 Dec 19:00 · short27
 
-- File: `timeslip-ramen-short27.mp4` (release `week-4`), 0:44
+- File: `timeslip-ramen-short27.mp4` (release `week-4`), 0:35
 - Title: The fox turned 100 tonight
 - Thumbnail: `timeslip-ramen-short27-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:02.9 (same picture, with the dialogue box)
 - On-screen hook: "Kon turns 100"; link the related video: ep12
@@ -1144,7 +1144,7 @@ From Episode 12, "Forty-seven bowls to go (season finale)". The full episode is 
 
 ### Sun 13 Dec 19:00 · short28
 
-- File: `timeslip-ramen-short28.mp4` (release `week-4`), 0:27
+- File: `timeslip-ramen-short28.mp4` (release `week-4`), 0:30
 - Title: Kabuki was started by a woman
 - Thumbnail: `timeslip-ramen-short28-thumb.png` (Studio on desktop). If Studio doesn't offer a custom thumbnail for Shorts yet, pick the frame at 0:00.7 (same picture, with the dialogue box)
 - On-screen hook: "She started kabuki"; link the related video: ep12

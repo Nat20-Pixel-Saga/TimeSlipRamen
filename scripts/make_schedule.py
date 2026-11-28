@@ -108,8 +108,8 @@ def episode_item(n, date):
 def short_item(sh, date):
     n = sh['n']
     tl = load_episode(sh['ep'])
-    win = tl.short_windows(n)
-    dur = sum(b - a for a, b in win)
+    win = tl.short_windows(n)            # facts: every card of the original windows goes in the description
+    dur = sum(b - a for a, b in SH.short_plan(tl, n)) + (SH.OUTRO_S if SH.outro(n) else 0.0)
     ep_title = M.EPISODES_META[sh['ep']][0]
     d = [f'{M.VISITOR_LINES[sh["who"]][0].upper()}{M.VISITOR_LINES[sh["who"]][1:]}.',
          f'From Episode {sh["ep"]}, "{ep_title}". The full episode is on the channel.', '']

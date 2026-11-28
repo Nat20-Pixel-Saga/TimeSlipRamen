@@ -388,6 +388,8 @@ def draw_seated(d, sx, k, st, t):
     else:
         if k.kind == 'raijin':
             draw_drum_ring(d, sx, hy + 6, t)
+        if k.get('paper') and head == 'back':
+            draw_newspaper_back(d, sx, dy, hy)
         body_back(d, sx, k, dy, t)
         if k.size < 1.0:
             pass
@@ -398,14 +400,33 @@ def draw_seated(d, sx, k, st, t):
     else:
         head_profile(d, sx, hy, 1 if head == 'right' else -1, k, st.get('mouth', 0), st.get('blink', False))
     if k.get('paper'):
-        # reading a newspaper: its edges show either side of the head
-        for s in (-1, 1):
-            x0 = sx + s * 9
-            R(d, x0, 96 + dy, x0 + s * 6, 118 + dy, (236, 232, 220))
-            for y in range(99 + dy, 116 + dy, 3):
-                R(d, x0 + s * 1, y, x0 + s * 5, y, (150, 146, 140))
+        # his hands on the edges of the newspaper (the sheet itself is drawn behind him)
         R(d, sx - 15, 112 + dy, sx - 12, 118 + dy, k.skin)
         R(d, sx + 12, 112 + dy, sx + 15, 118 + dy, k.skin)
+
+
+def draw_newspaper_back(d, sx, dy=0, hy=None):
+    """Gen-san's newspaper, held open in front of him and seen from behind: one whole sheet whose
+    top shows above his head and whose sides show either side of it (28 Nov 2026: it used to be
+    two loose strips beside his head). Drawn before his body and head, which cover its middle."""
+    x0, x1, y0, y1 = sx - 16, sx + 16, 89 + dy, 118 + dy
+    sheet, edge, ink, ink_lt = (236, 232, 220), (196, 190, 176), (150, 146, 140), (186, 182, 172)
+    R(d, x0, y0, x1, y1, sheet)
+    R(d, x0, y0, x1, y0, edge)
+    R(d, x0, y0, x0, y1, edge)
+    R(d, x1, y0, x1, y1, edge)
+    R(d, sx, y0 + 1, sx, y1, ink_lt)                       # the fold down the middle
+    for side in (-1, 1):                                   # a headline and two columns of print a page
+        a, b = (x0 + 2, sx - 2) if side < 0 else (sx + 2, x1 - 2)
+        R(d, a, y0 + 2, b, y0 + 3, ink)
+        mid = (a + b) // 2
+        for y in range(y0 + 6, y1 - 1, 3):
+            R(d, a, y, mid - 1, y, ink)
+            R(d, mid + 1, y, b, y, ink)
+    R(d, sx + 3, y0 + 6, sx + 8, y0 + 11, ink_lt)          # a photo on the right-hand page
+    if hy is not None:                                     # the head's shadow on the page, so it doesn't melt into it
+        E(d, sx - 7, hy - 1, sx + 7, hy + 15, (150, 140, 126))
+        R(d, sx - 3, hy + 12, sx + 2, y1, (150, 140, 126))
 
 
 def draw_drum_ring(d, cx, cy, t):

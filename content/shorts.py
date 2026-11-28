@@ -39,6 +39,36 @@ SHORTS = [
 ]
 
 
+# End of the Shorts from Short 13 on (decided 28 Nov 2026, after the Kaguya-hime Short: 650 views in 16 hours,
+# 57.8% watched, the average viewer left on the fact card after the last line). Each Short now stops right after
+# its last line (a fact card after it stays in the description), then holds the scene for OUTRO_S seconds under an
+# end card: "Next visitor tomorrow: <name>" and "More in the full episode". Shorts 1-12 had aired and keep their cut.
+OUTRO_FROM = 13
+OUTRO_S = 3.0
+
+
+def short_plan(tl, n):
+    """The windows of Short n as rendered: from OUTRO_FROM on, the last window ends 0.4 s after its last line."""
+    win = [tuple(w) for w in tl.short_windows(n)]
+    if n < OUTRO_FROM:
+        return win
+    a, b = win[-1]
+    ends = [ln['t1'] for ln in tl.lines if a <= ln['t0'] < b]
+    if ends:
+        win[-1] = (a, min(b, max(ends) + 0.4))
+    return win
+
+
+def outro(n):
+    """What the end card of Short n says: tomorrow's visitor (the next Short's) and the episode it is from."""
+    if n < OUTRO_FROM:
+        return None
+    from . import meta as M
+    sh = by_number(n)
+    nxt = next((s[2] for s in SHORTS if s[0] == n + 1), None)
+    return dict(next=nxt, ep=sh['ep'], ep_title=M.EPISODES_META[sh['ep']][0])
+
+
 def by_number(n):
     for s in SHORTS:
         if s[0] == n:

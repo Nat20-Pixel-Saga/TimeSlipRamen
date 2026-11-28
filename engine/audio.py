@@ -757,10 +757,11 @@ def write_wav(path, stereo):
         w.writeframes(pcm.tobytes())
 
 
-def mix_plan(tl, plan, music_names, music_start=0.0, music_at=0.0, seed=1, music_gain=0.9):
+def mix_plan(tl, plan, music_names, music_start=0.0, music_at=0.0, seed=1, music_gain=0.9, tail=0.0):
     """plan: list of (src_t0, src_t1) pieces in output order.  Music plays from output time
-    `music_at` to the end, `music_start` seconds into the playlist."""
-    total = sum(b - a for a, b in plan)
+    `music_at` to the end, `music_start` seconds into the playlist.  `tail`: seconds added after the
+    plan with music and room sound only (the end card of a Short)."""
+    total = sum(b - a for a, b in plan) + tail
     n = int(total * SR)
     fxa = np.zeros(n)
     amb = np.zeros(n)
@@ -776,6 +777,12 @@ def mix_plan(tl, plan, music_names, music_start=0.0, music_at=0.0, seed=1, music
         add(fxa, e, o)
         add(amb, am, o)
         o += b - a
+    if tail > 0:
+        am = ambience(tl, plan[-1][1], plan[-1][1] + tail, seed)
+        f = int(0.03 * SR)
+        if len(am) > 2 * f:
+            am[:f] *= np.linspace(0, 1, f)
+        add(amb, am, o)
     mus = np.zeros(n)
     if music_names:
         m = playlist(music_names, max(1.0, total - music_at), seed=seed, start=music_start)

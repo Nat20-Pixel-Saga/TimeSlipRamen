@@ -265,8 +265,43 @@ class Overlay:
             canvas.alpha_composite(_alpha(im, a), ((360 - im.width) // 2, y))
             y += 36
 
+    def _outro(self, canvas, o, a):
+        """Shorts' end card: tomorrow's visitor at the top (in the hook's band), and a pointer to the full
+        episode where the dialogue box sits."""
+        key = ('outro', o.get('next'), o['ep'])
+        if key not in self._cache:
+            lay = Image.new('RGBA', self.size, (0, 0, 0, 0))
+            sh = (30, 20, 26)
+            if o.get('next'):
+                c = self.cast[o['next']]
+                rows = [text_img('NEXT VISITOR · TOMORROW', (255, 186, 120), shadow=sh),
+                        text_img(c['name'], (255, 240, 200), shadow=sh, scale=2),
+                        text_img(f"{c['name_jp']} · {c['role']}", (214, 206, 194), shadow=sh)]
+            else:
+                rows = [text_img('THE LAST VISITOR OF SEASON 1', (255, 186, 120), shadow=sh),
+                        text_img('Thank you!', (255, 240, 200), shadow=sh, scale=2)]
+            h = 14 + sum(r.height for r in rows) + 4 * (len(rows) - 1) + 10
+            lay.alpha_composite(Image.new('RGBA', (360, h), (20, 14, 22, 190)), (0, 58))
+            y = 58 + 12
+            for r in rows:
+                lay.alpha_composite(r, ((360 - r.width) // 2, y))
+                y += r.height + 4
+            d = ImageDraw.Draw(lay)
+            d.fontmode = '1'
+            sub = wrap(f"Episode {o['ep']} · {o['ep_title']}", 296)
+            y0, y1 = 424, 424 + 16 + 22 + 19 * len(sub) + 8
+            panel(d, 20, y0, 340, y1, (30, 22, 30, 236), (238, 224, 194, 255), (96, 72, 62, 255))
+            head = 'More in the full episode ▶'
+            d.text(((360 - text_w(head)) // 2, y0 + 12), head, font=FONT, fill=CREAM)
+            y = y0 + 34
+            for line in sub:
+                d.text(((360 - text_w(line)) // 2, y), line, font=FONT, fill=GOLD)
+                y += 19
+            self._cache[key] = lay
+        canvas.alpha_composite(_alpha(self._cache[key], a))
+
     # ------------------------------------------------------------ frame
-    def draw(self, st, t, hook=None, hook_a=0.0):
+    def draw(self, st, t, hook=None, hook_a=0.0, outro=None, outro_a=0.0):
         canvas = Image.new('RGBA', self.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(canvas)
         d.fontmode = '1'
@@ -274,6 +309,9 @@ class Overlay:
         if est:
             if est.get('caption'):
                 self._caption(canvas, est['caption'], min(1.0, est.get('a', 1.0)))
+            return canvas
+        if outro and outro_a > 0 and self.fmt == 'short':
+            self._outro(canvas, outro, outro_a)
             return canvas
         self._dialogue(d, st)
         cards = st.get('cards', [])
