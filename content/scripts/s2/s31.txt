@@ -1,0 +1,23 @@
+# Season 2 · Short 31
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter noppera 4 from=edo_town speed=45
+> wait 0.3
+> short 31 start
+noppera: Ramen, please. And please don't look at my face.
+> look gen left 3.5 &
+> look noppera front 3.5 &
+gen>noppera: ...Haru. He doesn't HAVE a face.
+haru: Then tonight he gets one.
+> serve noppera face 1.0
+haru: Two naruto eyes. And a nori smile. [w:naruto]
+> look noppera front 4 &
+noppera>gen: ...How do I look?
+kon: Delicious.
+> short 31 end
+> wait 2

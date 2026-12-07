@@ -1,0 +1,19 @@
+# Season 2 · Short 33
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter tengu 4 from=forest speed=55
+> wait 0.3
+> short 33 start
+tengu: Ramen, please. Last time my nose went in first.
+kon>tengu: It always does.
+haru: Then try tsukemen. The soup comes on the side. [w:tsukemen]
+> serve tengu tsukemen 1.0
+> slurp tengu
+tengu>kon: ...So THAT's what the soup tastes like. [+0.3]
+> short 33 end
+> wait 2

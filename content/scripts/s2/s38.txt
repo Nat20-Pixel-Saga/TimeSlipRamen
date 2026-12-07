@@ -1,0 +1,19 @@
+# Season 2 · Short 38
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter ieyasu 4 from=edo_castle speed=40
+> wait 0.3
+> short 38 start
+ieyasu: Will Adams sent me. He says your fried fish is excellent.
+haru: The tempura?
+ieyasu: ...No. They say tempura will be the death of me.
+haru: Plain soba, then. [w:soba]
+> serve ieyasu soba 1.0
+gen: ...I'll have his tempura.
+> short 38 end
+> wait 2

@@ -1,0 +1,21 @@
+# Season 2 · Short 30
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter adams 4 from=edo_road speed=50
+> wait 0.3
+> short 30 start
+adams>gen: Twelve years in Japan. I miss English food.
+adams: Have you anything fried? Fish, in batter?
+> serve adams tempura 1.0
+haru: Tempura. [w:tempura]
+> eat adams 1.3 1
+adams: ...That's it! Who taught you this?
+haru: The Portuguese.
+adams: THE PORTUGUESE?! [+0.5]
+> short 30 end
+> wait 2

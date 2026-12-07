@@ -1,0 +1,21 @@
+# Season 2 · Short 43
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter usagi 4 from=dream speed=40
+> wait 0.3
+> short 43 start
+usagi: I pound mochi on the Moon. Every night. For a thousand years.
+usagi: Do you have anything that is NOT mochi?
+haru: Ramen. No mochi in it.
+> serve usagi shoyu 1.0
+> set usagi tears true
+usagi: ...It's not mochi. [+0.3]
+kon>usagi: We're pounding mochi for New Year tomorrow. Want to help?
+usagi: ...No.
+> short 43 end
+> wait 2

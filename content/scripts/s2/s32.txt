@@ -1,0 +1,20 @@
+# Season 2 · Short 32
+@weather snow
+@music night_market
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter ando 4 from=street speed=55
+> wait 0.3
+> short 32 start
+ando: One ramen, please. Quickly. Three minutes?
+haru: This broth takes twelve hours.
+> serve ando shoyu 1.0
+> eat ando 1.3 1
+ando: ...Worth every minute.
+ando>gen: One day I'll put ramen in a cup. Just add hot water.
+gen: Ramen in a cup? Nobody would buy that.
+> short 32 end
+> wait 2

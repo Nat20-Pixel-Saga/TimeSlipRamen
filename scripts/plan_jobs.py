@@ -24,7 +24,7 @@ def expand(req):
     want = []
     for tok in req.split():
         if tok == 'short-thumbs':
-            want += [(f'thumbs-{w}', w) for w in ('week-1', 'week-2', 'week-3', 'week-4')]
+            want += [(f'thumbs-{w}', w) for w in sorted({i[1] for i in items if i[1].startswith('week-')})]
         elif tok.startswith('thumbs-week-'):
             want += [(tok, tok[len('thumbs-'):])]
         elif tok == 'all':

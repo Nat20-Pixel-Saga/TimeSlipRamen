@@ -647,6 +647,49 @@ def sfx_bark():
     return lp(s, 2200) * 0.25
 
 
+def sfx_bell():
+    """A temple bell far away (joya no kane)."""
+    N = int(3.5 * SR)
+    t = np.arange(N) / SR
+    s = (np.sin(2 * np.pi * 110 * t) + 0.6 * np.sin(2 * np.pi * 221.5 * t) + 0.35 * np.sin(2 * np.pi * 297 * t)
+         + 0.2 * np.sin(2 * np.pi * 412 * t)) * np.exp(-t / 1.4)
+    s *= 1 + 0.15 * np.sin(2 * np.pi * 2.2 * t)
+    return lp(s, 1500) * 0.22
+
+
+def sfx_flap():
+    N = int(0.6 * SR)
+    t = np.arange(N) / SR
+    env = np.zeros(N)
+    for k in range(4):
+        env += np.exp(-((t - 0.06 - k * 0.14) / 0.025) ** 2)
+    return lp(hp(_rng.standard_normal(N), 300), 2500) * env * 0.35
+
+
+def sfx_coins():
+    out = np.zeros(int(0.9 * SR))
+    for k in range(9):
+        add(out, sfx_click(2600 + 300 * (k % 3), 5200, 0.03, 0.05), 0.04 + k * 0.08 + _rng.uniform(0, 0.03),
+            _rng.uniform(0.3, 0.6))
+    return out
+
+
+def sfx_monkey():
+    N = int(0.5 * SR)
+    t = np.arange(N) / SR
+    f = 900 + 500 * np.sin(2 * np.pi * 7 * t)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.2) * (np.sin(2 * np.pi * 7 * t) > -0.3)
+    return lp(s, 3000) * 0.18
+
+
+def sfx_pheasant():
+    N = int(0.35 * SR)
+    t = np.arange(N) / SR
+    f = 1400 - 600 * t / 0.35
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t / 0.09)
+    return lp(s, 3500) * 0.12
+
+
 def blip(voice, seed):
     """One soft keystroke of the text blips: pitch depends on who is talking."""
     N = int(0.035 * SR)
@@ -662,7 +705,7 @@ SFX_FN = dict(
     brush=sfx_brush, board=sfx_board, poof=sfx_poof, splash=sfx_splash, pour=sfx_pour, thunder=sfx_thunder,
     boing=sfx_boing, hop=sfx_hop, paddle=sfx_paddle, sparkle=sfx_sparkle, pop=sfx_pop, zap=sfx_zap,
     drums=sfx_drums, crunch=sfx_crunch, cracker=sfx_cracker, wind=sfx_wind, kettle=sfx_kettle, paw=sfx_paw,
-    bark=sfx_bark,
+    bark=sfx_bark, bell=sfx_bell, flap=sfx_flap, coins=sfx_coins, monkey=sfx_monkey, pheasant=sfx_pheasant,
 )
 SFX_GAIN = dict(door_open=0.5, door_close=0.5, chime=0.75, shimmer=0.55, bowl=0.4, bowl_soft=0.35, whoosh=0.45,
                 board=0.7, thunder=0.9, slurp=1.0)

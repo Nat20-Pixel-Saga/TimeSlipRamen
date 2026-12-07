@@ -1,0 +1,22 @@
+# Season 2 · Short 54
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter rokuro 4 from=edo_town speed=40
+> wait 0.3
+> short 54 start
+rokuro: Excuse me. May I see how you make the broth?
+haru: Sorry. Kitchen staff only.
+rokuro: That's all right.
+> stretch rokuro 34 44 1.4
+> look rokuro right 12 &
+> sfx whoosh
+gen: ...Her NECK.
+rokuro: Twelve hours of pork bones... and a little yuzu?
+haru: ...Nobody was supposed to know about the yuzu.
+> short 54 end
+> wait 2

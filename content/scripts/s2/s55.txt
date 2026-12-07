@@ -1,0 +1,21 @@
+# Season 2 · Short 55
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter hanasaka 4 from=plum speed=35
+> wait 0.3
+> short 55 start
+hanasaka: Cold night. Could I have a little spring?
+haru: ...My name is Haru. [w:haru]
+hanasaka: Ha! Then this is for you.
+> prop petals
+> prop plum seat=5 dx=6
+> sfx sparkle
+mika: Blossoms in January...
+mika: Sakura saku. That means I'll pass! [w:sakurasaku]
+> short 55 end
+> wait 2

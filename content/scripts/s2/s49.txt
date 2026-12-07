@@ -1,0 +1,20 @@
+# Season 2 · Short 49
+@weather rain
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> light 200 30 150 1.0,0.92,0.7 0.55
+> enter hanayome 4 from=forest speed=35
+> wait 0.3
+> short 49 start
+gen: ...It's raining. And the sun is out.
+kon>gen: That's a fox wedding. She's my cousin. [w:yomeiri]
+haru: Kitsune ramen. Fried tofu, for the bride.
+> serve hanayome kitsune 1.0
+hanayome>kon: ...How did she know?
+kon: Everybody knows.
+> short 49 end
+> wait 2

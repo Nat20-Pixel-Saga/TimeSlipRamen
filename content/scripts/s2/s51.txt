@@ -1,0 +1,21 @@
+# Season 2 · Short 51
+@weather snow
+@music paper_lantern
+@present gen:6 kon:3 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter masamune 2 from=edo_castle speed=45
+> wait 0.3
+> short 51 start
+masamune: They call me the One-Eyed Dragon. I hear you have a one-eyed lantern.
+> cho eye=wide look=2,2
+> cam 110 3.0
+> wait 1.2
+> cho eye=wink
+> wait 1.2
+kon>masamune: Chō just winked at you.
+masamune: ...With one eye, that's a blink.
+> short 51 end
+> wait 2

@@ -1,0 +1,24 @@
+# Season 2 · Short 37
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> dim 0.75 60 1.5
+> enter amaterasu 4 from=heian speed=40
+> wait 0.3
+> short 37 start
+amaterasu: The longest night of the year. I'm not shining until it's over.
+kon>gen: She's the sun. When she sulks, it gets dark.
+haru: Kabocha ramen. Pumpkin, for the winter solstice. [w:toji]
+> serve amaterasu kabocha 1.0
+> eat amaterasu 1.2 1
+> undim
+> light 220 96 70 1.0,0.85,0.5 0.9
+> sfx shimmer
+amaterasu: ...Fine. The days can get longer now.
+gen: ...The street lights just came back on.
+> short 37 end
+> wait 2

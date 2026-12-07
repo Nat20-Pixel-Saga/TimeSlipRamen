@@ -1,0 +1,19 @@
+# Season 2 · Short 53
+@weather snow
+@music last_bowl
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter hotei 4 from=shrine speed=35
+> wait 0.3
+> short 53 start
+hotei: Ho ho... I ate too much at New Year.
+gen: Everyone did.
+haru: It's the seventh of January. Seven herbs, to rest your stomach. [w:nanakusa]
+> serve hotei nanakusa 1.0
+> eat hotei 1.4 1
+hotei: ...Seconds, please.
+> short 53 end
+> wait 2

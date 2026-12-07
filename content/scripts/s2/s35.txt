@@ -1,0 +1,19 @@
+# Season 2 · Short 35
+@weather snow
+@music last_bowl
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter neko 4 from=street speed=45
+> wait 0.3
+> short 35 start
+neko: A quick bowl, please. I'm in the New Year race tomorrow.
+kon>neko: The zodiac race? That was two thousand years ago.
+neko: ...The RAT told me it was tomorrow. [+0.3]
+haru: Neko manma, then. You've got time. [w:nekomanma]
+> serve neko nekomanma 1.0
+neko>gen: ...Have you seen a rat?
+> short 35 end
+> wait 2

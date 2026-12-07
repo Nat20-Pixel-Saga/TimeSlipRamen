@@ -238,8 +238,69 @@ def lantern_sprite(d, cx, top):
 
 
 # ============================================================================ moving parts
+PLATES = ('tempura', 'dango', 'xmas', 'konpeito', 'cupnoodle', 'chanko', 'nekomanma')
+
+
+def plate_sprite(d, cx, by, kind):
+    """Season 2's dishes that don't come in a ramen bowl."""
+    p = Pen(d, cx)
+    if kind == 'cupnoodle':
+        p.poly([(-5, by - 12), (5, by - 12), (4, by), (-4, by)], (246, 244, 238))
+        p.rect(-5, by - 8, 5, by - 6, (200, 44, 44))
+        p.rect(-5, by - 13, 5, by - 12, (226, 190, 90))
+        p.rect(-2, by - 4, 2, by - 3, (226, 190, 90))
+        return
+    if kind == 'chanko':                     # a pot for eight
+        p.ell(-13, by - 10, 13, by - 3, (90, 60, 44))
+        p.ell(-11, by - 10, 11, by - 6, (200, 160, 110))
+        for (a, b_, c) in ((-7, -9, (240, 236, 226)), (-2, -8, (120, 178, 82)), (4, -9, (196, 120, 96)),
+                           (8, -8, (240, 170, 70)), (0, -10, (226, 120, 140))):
+            p.ell(a - 2, by + b_ - 1, a + 2, by + b_ + 1, c)
+        p.poly([(-13, by - 6), (13, by - 6), (11, by), (-11, by)], (110, 74, 54))
+        p.rect(-15, by - 7, -13, by - 5, (90, 60, 44))
+        p.rect(13, by - 7, 15, by - 5, (90, 60, 44))
+        return
+    if kind == 'nekomanma':                  # a rice bowl: rice and bonito flakes
+        p.ell(-6, by - 10, 6, by - 5, (250, 250, 246))
+        for (a, b_) in ((-3, -9), (0, -10), (2, -8), (-1, -7), (4, -9)):
+            p.px(a, by + b_, (210, 150, 120))
+        p.poly([(-7, by - 6), (7, by - 6), (5, by - 1), (-5, by - 1)], (70, 90, 130))
+        p.rect(-2, by - 1, 2, by, (50, 66, 100))
+        return
+    # a plate
+    p.ell(-10, by - 3, 10, by + 1, (238, 236, 230))
+    p.ell(-8, by - 3, 8, by, (226, 222, 214))
+    if kind == 'tempura':
+        for a in (-5, 2):
+            p.poly([(a - 3, by - 3), (a + 4, by - 6), (a + 5, by - 4), (a - 2, by - 1)], (232, 190, 96))
+            p.px(a + 5, by - 6, (220, 80, 60))
+            p.px(a + 6, by - 7, (220, 80, 60))
+        p.rect(-8, by - 3, -7, by - 2, (120, 178, 82))
+    elif kind == 'dango':
+        p.line([(-8, by - 4), (8, by - 6)], (200, 170, 120))
+        for a in (-4, 0, 4):
+            p.ell(a - 2, by - 8, a + 2, by - 4, (236, 216, 150))
+    elif kind == 'xmas':                     # karaage, and a slice of strawberry shortcake
+        for (a, b_) in ((-7, -4), (-4, -6), (-3, -3), (-7, -1)):
+            p.ell(a - 2, by + b_ - 2, a + 2, by + b_ + 1, (186, 116, 56))
+        p.px(-9, by - 5, (240, 220, 90))
+        p.poly([(2, by - 1), (9, by - 1), (9, by - 7), (2, by - 4)], (250, 248, 244))
+        p.rect(2, by - 3, 9, by - 3, (240, 200, 120))
+        p.ell(5, by - 9, 8, by - 6, (220, 40, 50))
+    elif kind == 'konpeito':
+        cols = ((250, 200, 210), (250, 250, 240), (200, 220, 250), (250, 230, 150), (200, 240, 200))
+        for i, (a, b_) in enumerate(((-5, -3), (-2, -4), (1, -3), (4, -4), (-3, -2), (2, -2), (0, -5), (5, -2))):
+            p.px(a, by + b_, cols[i % len(cols)])
+            p.px(a + 1, by + b_, cols[(i + 2) % len(cols)])
+
+
 def bowl_sprite(d, cx, by, kind):
     p = Pen(d, cx)
+    if kind in PLATES:
+        plate_sprite(d, cx, by, kind)
+        return
+    if kind in ('chikara', 'face', 'tsukemen', 'kabocha', 'soba', 'toshikoshi', 'ozoni', 'nasu', 'tai', 'nanakusa'):
+        _s2_topping(p, by, kind)
     if kind in ('kitsune', 'shoyu', 'tsukimi', 'cold', 'miso'):
         if kind == 'kitsune':
             p.poly([(-8, by - 9), (-1, by - 11), (0, by - 8), (-7, by - 7)], C['tofu'])
@@ -281,6 +342,64 @@ def bowl_sprite(d, cx, by, kind):
         p.rect(-7, by - 9, 7, by - 7, (210, 230, 250))
         for k in (-5, -1, 3, 6):
             p.px(k, by - 10, (240, 250, 255))
+
+
+def _s2_topping(p, by, kind):
+    noodle = (240, 214, 140)
+    if kind in ('soba', 'toshikoshi'):
+        p.ell(-7, by - 10, 7, by - 6, (120, 80, 54))
+        for k in range(-6, 7, 3):
+            p.line([(k, by - 9), (k + 2, by - 7)], (150, 110, 80))
+        p.px(4, by - 9, C['onion'])
+        p.px(-3, by - 8, C['onion'])
+        if kind == 'toshikoshi':
+            p.poly([(-7, by - 9), (4, by - 13), (6, by - 11), (-5, by - 8)], (232, 190, 96))
+            p.px(6, by - 13, (220, 80, 60))
+        return
+    if kind == 'nanakusa':                   # rice porridge with seven herbs
+        p.ell(-7, by - 10, 7, by - 6, (248, 246, 236))
+        for (a, b_) in ((-4, -9), (-1, -8), (2, -9), (4, -8), (0, -10), (-3, -7)):
+            p.px(a, by + b_, (110, 170, 80))
+        return
+    if kind == 'ozoni':                      # clear New Year soup with mochi
+        p.ell(-7, by - 10, 7, by - 6, (232, 216, 170))
+        p.rect(-4, by - 11, 0, by - 8, (250, 250, 246))
+        p.rect(1, by - 10, 5, by - 8, (250, 250, 246))
+        p.rect(-6, by - 9, -5, by - 8, (110, 170, 80))
+        p.ell(3, by - 12, 6, by - 10, (240, 140, 150))
+        return
+    if kind == 'tsukemen':                   # noodles, and the dipping soup beside them
+        for k in range(-6, 7, 2):
+            p.line([(k, by - 13), (k + 1, by - 8)], noodle)
+        p.ell(9, by - 6, 17, by - 1, (60, 40, 34))
+        p.ell(10, by - 6, 16, by - 4, (120, 66, 40))
+        return
+    # ramen noodles under the topping
+    for k in range(-6, 7, 3):
+        p.line([(k, by - 9), (k + 1, by - 7)], noodle)
+    if kind == 'chikara':                    # grilled mochi
+        for a in (-5, 1):
+            p.rect(a, by - 12, a + 4, by - 8, (250, 248, 240))
+            p.rect(a + 1, by - 11, a + 3, by - 11, (190, 140, 90))
+        p.px(-2, by - 9, C['onion'])
+    elif kind == 'face':                     # two naruto eyes and a nori smile
+        for a in (-4, 3):
+            p.ell(a - 2, by - 12, a + 2, by - 8, C['naruto'])
+            p.px(a, by - 10, C['pink'])
+        p.line([(-4, by - 7), (-2, by - 6), (2, by - 6), (4, by - 7)], C['nori'])
+    elif kind == 'kabocha':
+        for a in (-5, 0, 4):
+            p.poly([(a - 2, by - 8), (a + 2, by - 12), (a + 3, by - 9), (a, by - 7)], (238, 150, 46))
+            p.line([(a + 2, by - 12), (a + 3, by - 9)], (60, 110, 60))
+    elif kind == 'nasu':
+        for a in (-5, -1, 3):
+            p.ell(a - 2, by - 11, a + 2, by - 8, (110, 60, 120))
+            p.px(a, by - 10, (220, 200, 150))
+    elif kind == 'tai':                      # a whole sea bream across the bowl
+        p.ell(-8, by - 13, 6, by - 8, (226, 80, 80))
+        p.poly([(5, by - 11), (11, by - 14), (11, by - 7)], (226, 80, 80))
+        p.px(-5, by - 11, C['dark'])
+        p.line([(-3, by - 12), (3, by - 12)], (240, 140, 130))
 
 
 def dog_bowl(d, x, y):
@@ -453,6 +572,9 @@ def draw_board_slot(d, i, color, glow=0.0):
 
 
 # ============================================================================ props
+FRONT_FX = ('party', 'bubble', 'smoke', 'leaf', 'petals', 'paperfly', 'gust', 'feather')
+
+
 def draw_prop(d, pr, t):
     n = pr['name']
     x = pr.get('x', 0)
@@ -550,6 +672,61 @@ def draw_prop(d, pr, t):
             rr = 3 + 5 * k
             ox, oy = math.cos(a) * 8 * k, math.sin(a) * 5 * k
             E(d, pr['x'] + ox - rr, pr['y'] + oy - rr, pr['x'] + ox + rr, pr['y'] + oy + rr, (236, 232, 228))
+    elif n == 'screen':                      # a little folding screen on the counter
+        for i in range(4):
+            x0 = x - 12 + i * 6
+            yy = 72 + (2 if i % 2 else 0)
+            R(d, x0, yy, x0 + 5, 106, (226, 190, 110) if i % 2 else (238, 206, 126))
+            LN(d, [(x0, yy), (x0, 106)], (150, 110, 60))
+            if i == 1:
+                for k_ in range(3):
+                    PX(d, x0 + 2, yy + 8 + k_ * 7, (240, 240, 244))
+        LN(d, [(x - 12, 72), (x + 12, 74)], (150, 110, 60))
+    elif n == 'cloth':                       # a bolt of silk, folded
+        R(d, x - 7, 101, x + 7, 107, (246, 244, 240))
+        for xx in range(x - 6, x + 7, 3):
+            PX(d, xx, 103, (220, 210, 236))
+        R(d, x - 7, 104, x + 7, 104, (226, 220, 232))
+    elif n == 'mochi':                       # kagami mochi: two rounds and an orange
+        E(d, x - 7, 100, x + 7, 107, (250, 250, 246))
+        E(d, x - 5, 96, x + 5, 102, (250, 250, 246))
+        E(d, x - 2, 92, x + 2, 97, (244, 150, 50))
+    elif n == 'coins':
+        nb = int(pr.get('n', 12))
+        for i in range(nb):
+            a = (i * 37) % 23 - 11
+            b = 106 - (i * 13) % 5
+            E(d, x + a - 2, b - 1, x + a + 2, b + 1, (240, 200, 70))
+            PX(d, x + a, b - 1, (255, 240, 170))
+    elif n == 'tai':                         # Ebisu's catch, on the counter
+        E(d, x - 9, 100, x + 6, 107, (226, 80, 80))
+        PG(d, [(x + 5, 103), (x + 11, 99), (x + 11, 108)], (226, 80, 80))
+        PX(d, x - 6, 102, C['dark'])
+        LN(d, [(x - 4, 101), (x + 3, 101)], (240, 140, 130))
+    elif n == 'feather':
+        yy = pr.get('y', 104)
+        LN(d, [(x - 4, yy + 2), (x + 4, yy - 1)], (246, 246, 244), 2)
+        PX(d, x - 4, yy + 2, (40, 40, 44))
+    elif n == 'petals':                      # blossoms drifting through the whole shop
+        k = pr.get('k', 1.0)
+        for i in range(int(90 * k)):
+            ph = i * 1.37
+            xx = (i * 53 + t * (14 + i % 5 * 3)) % 330 - 5
+            yy = (i * 29 + t * (9 + i % 4 * 2)) % 180
+            xx += 3 * math.sin(t * 2 + ph)
+            col = (250, 170, 200) if i % 3 else (255, 220, 232)
+            R(d, xx, yy, xx + 1, yy + (1 if i % 2 else 0), col)
+    elif n == 'paperfly':                    # Gen-san's newspaper, leaving in a gust
+        u = pr.get('u', 0.0)
+        xx, yy = x + 260 * u, 96 - 60 * u + 12 * math.sin(u * 9)
+        w = 10 * (1 - 0.4 * abs(math.sin(u * 14)))
+        PG(d, [(xx - w, yy - 6), (xx + w, yy - 8), (xx + w, yy + 6), (xx - w, yy + 7)], (238, 232, 216))
+        LN(d, [(xx - w + 2, yy - 2), (xx + w - 2, yy - 3)], (150, 146, 140))
+    elif n == 'gust':                        # wind streaks across the room
+        for i in range(14):
+            xx = (i * 47 + t * 260) % 360 - 20
+            yy = 20 + (i * 37) % 140
+            LN(d, [(xx, yy), (xx + 14, yy - 1), (xx + 22, yy + 1)], (236, 240, 246))
     elif n == 'needle':
         LN(d, [(x - 3, 106), (x + 3, 105)], (210, 214, 224))
     elif n == 'leaf':
@@ -568,6 +745,9 @@ def draw_char(d, s, t, castmap):
         CS.draw_kettle(d, s['x'], t, s.get('wobble', 0.0))
         return
     mode = s['mode']
+    if kind == 'orochi':
+        CS.draw_orochi(d, s, t)
+        return
     if kind == 'dog':
         CS.draw_dog(d, s['x'], s.get('y', 166), s.get('f', -1), s, t)
     elif kind == 'issun':
@@ -584,11 +764,15 @@ def draw_char(d, s, t, castmap):
     else:
         kk = k
         extra = {kx: s[kx] for kx in ('paper', 'spilled', 'hat_off') if s.get(kx)}
+        if s.get('hat_set'):
+            extra['hat'] = s['hat_set']
         if extra:
             kk = CS.Look(k)
             kk.update(extra)
             if extra.get('hat_off'):
                 kk['hat'] = None
+            elif extra.get('hat'):
+                kk['hat'] = extra['hat']
         if mode == 'sit':
             CS.draw_seated(d, s['x'], kk, s, t)
         elif mode == 'dance':
@@ -719,7 +903,7 @@ class Shop:
                 continue
             bowl_sprite(d, b['x'], 108, b['kind'])
         for pr in st.get('props', ()):
-            if pr['name'] not in ('party', 'bubble', 'smoke', 'leaf'):
+            if pr['name'] not in FRONT_FX:
                 draw_prop(d, pr, t)
         for c in st['chars']:
             if c.get('on_counter'):
@@ -770,12 +954,12 @@ class Shop:
                 lay, d = new_layer()
                 draw_char(d, c, t, self.castmap)
                 layers.append(outline(lay))
-        fx = [pr for pr in st.get('props', ()) if pr['name'] in ('party', 'bubble', 'smoke', 'leaf')]
+        fx = [pr for pr in st.get('props', ()) if pr['name'] in FRONT_FX]
         if fx:
             lay, d = new_layer()
             for pr in fx:
                 draw_prop(d, pr, t)
-            layers.append(outline(lay) if any(p['name'] != 'smoke' for p in fx) else lay)
+            layers.append(outline(lay) if any(p['name'] not in ('smoke', 'petals', 'gust') for p in fx) else lay)
         for lay in layers:
             a = np.asarray(lay)
             msk = a[:, :, 3] > 0

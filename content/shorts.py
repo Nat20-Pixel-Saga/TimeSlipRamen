@@ -60,9 +60,16 @@ def short_plan(tl, n):
 
 
 def outro(n):
-    """What the end card of Short n says: tomorrow's visitor (the next Short's) and the episode it is from."""
+    """What the end card of Short n says: tomorrow's visitor (the next Short's) and the episode it is from.
+    Season 2 has no episodes: the lower panel says a new visitor comes in every night."""
     if n < OUTRO_FROM:
         return None
+    if n >= S2.FIRST:
+        nums = [x[0] for x in S2.SHORTS2]
+        nxt = next((x[1] for x in S2.SHORTS2 if x[0] == n + 1), None)
+        return dict(next=nxt, ep=None, season=2,
+                    panel=('A new visitor every night', 'Timeslip Ramen · ' + S2.SEASON) if n < max(nums) else
+                    ('See you next season', 'Timeslip Ramen · ' + S2.SEASON))
     from . import meta as M
     sh = by_number(n)
     nxt = next((s[2] for s in SHORTS if s[0] == n + 1), None)
@@ -70,6 +77,13 @@ def outro(n):
 
 
 def by_number(n):
+    if n >= S2.FIRST:
+        for x in S2.SHORTS2:
+            if x[0] == n:
+                d = dict(n=n, ep=None, season=2, who=x[1], title=x[2], hook=x[3], kind=x[4], facts=x[5], pinned=x[6])
+                d.update(x[7])
+                return d
+        raise KeyError(n)
     for s in SHORTS:
         if s[0] == n:
             d = dict(n=s[0], ep=s[1], who=s[2], title=s[3], hook=s[4])
@@ -80,3 +94,23 @@ def by_number(n):
 
 def all_shorts():
     return [by_number(s[0]) for s in SHORTS]
+
+
+def all_shorts2():
+    return [by_number(x[0]) for x in S2.SHORTS2]
+
+
+def load_timeline(sh):
+    """The timeline a Short is cut from: its episode (Season 1) or its own little script (Season 2)."""
+    if sh.get('season') == 2:
+        return S2.load_short2(sh['n'])
+    from .season import load_episode
+    return load_episode(sh['ep'])
+
+
+def footer(n):
+    """The small line under the scene in a Short."""
+    return 'a new visitor every night' if n >= S2.FIRST else 'full episode on the channel'
+
+
+from . import season2 as S2  # noqa: E402

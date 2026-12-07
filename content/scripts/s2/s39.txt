@@ -1,0 +1,20 @@
+# Season 2 · Short 39
+@weather snow
+@music last_bowl
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter santa 4 from=street speed=50
+> wait 0.3
+> short 39 start
+santa: Every house in Japan. Every house was eating fried chicken.
+santa: I'd like some too.
+haru: Karaage. And Christmas cake. [w:karaage]
+> serve santa xmas 1.0
+santa>gen: Gen-san. You're on the nice list this year.
+gen: ...Since when?
+santa: Since you stopped calling it cosplay.
+> short 39 end
+> wait 2

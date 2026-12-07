@@ -133,6 +133,28 @@ def hat_back(d, hx, hy, k):
         R(d, hx - 7, hy + 3, hx + 7, hy + 4, shade(hc, 0.75))
     elif h == 'headband':
         R(d, hx - 6, hy + 4, hx + 6, hy + 5, hc)
+    elif h == 'tokin':                       # a yamabushi's little black cap
+        PG(d, [(hx - 3, hy + 1), (hx + 3, hy + 1), (hx + 2, hy - 3), (hx - 2, hy - 3)], (30, 26, 30))
+    elif h == 'santa':
+        PG(d, [(hx - 7, hy + 5), (hx + 7, hy + 5), (hx + 4, hy - 3), (hx - 7, hy - 7)], (200, 40, 44))
+        R(d, hx - 7, hy + 4, hx + 7, hy + 6, (246, 244, 240))
+        E(d, hx - 10, hy - 10, hx - 6, hy - 6, (246, 244, 240))
+    elif h == 'bowl':                        # Hachikazuki's wooden bowl, upside down over her head
+        E(d, hx - 12, hy - 6, hx + 12, hy + 12, (128, 64, 44))
+        E(d, hx - 9, hy - 4, hx + 4, hy + 4, (168, 92, 62))
+        R(d, hx - 12, hy + 9, hx + 12, hy + 11, (90, 40, 30))
+        R(d, hx - 3, hy - 8, hx + 3, hy - 6, (110, 54, 38))
+        PX(d, hx - 6, hy - 2, (220, 160, 120))
+        PX(d, hx - 5, hy - 3, (220, 160, 120))
+    elif h == 'crescent':                    # Date Masamune's helmet with the crescent moon
+        E(d, hx - 8, hy - 2, hx + 8, hy + 10, (34, 32, 36))
+        R(d, hx - 9, hy + 7, hx + 9, hy + 9, (50, 46, 52))
+        LN(d, [(hx - 13, hy - 9), (hx - 7, hy - 4), (hx, hy - 3), (hx + 7, hy - 4), (hx + 13, hy - 9)], (236, 196, 70), 2)
+    elif h == 'hitai':                       # the white triangle of the dead, tied round the head
+        R(d, hx - 6, hy + 4, hx + 6, hy + 4, (244, 244, 246))
+    if k.get('snowy') and h in ('kasa',):
+        for xx in range(hx - 12, hx + 13, 3):
+            PX(d, xx, hy + 5 - abs(xx - hx) // 2, (250, 252, 255))
 
 
 def head_profile(d, hx, hy, f, k, mouth=0, blink=False):
@@ -160,8 +182,24 @@ def head_profile(d, hx, hy, f, k, mouth=0, blink=False):
     p.px(7, hy + 9, k.skin_dk)
     # ear
     p.rect(-2, hy + 7, -1, hy + 9, k.skin_dk)
+    if k.get('faceless'):                   # a nopperabō: smooth as an egg
+        p.px(4, hy + 4, mix(sk, (255, 255, 255), 0.45))
+        p.px(5, hy + 5, mix(sk, (255, 255, 255), 0.3))
+        _hair_profile(p, hy, k, sk)
+        hat_profile(d, hx, hy, f, k)
+        return
+    if k.get('nose') == 'tengu':
+        p.poly([(5, hy + 7), (16, hy + 8), (16, hy + 9), (5, hy + 11)], sk)
+        p.line([(6, hy + 10), (15, hy + 9)], k.skin_dk)
+        p.px(16, hy + 8, shade(sk, 1.15))
     # eye
-    if blink:
+    if k.get('eyepatch'):
+        p.rect(2, hy + 5, 5, hy + 8, (30, 26, 30))
+        p.line([(-5, hy + 3), (2, hy + 5)], (30, 26, 30))
+        blink = None
+    if blink is None:
+        pass
+    elif blink:
         p.rect(2, hy + 7, 4, hy + 7, C['dark'])
     else:
         p.rect(3, hy + 6, 4, hy + 7, C['dark'])
@@ -192,7 +230,12 @@ def head_profile(d, hx, hy, f, k, mouth=0, blink=False):
     elif b == 'long_white':
         p.poly([(0, hy + 9), (6, hy + 10), (5, hy + 22), (2, hy + 20)], k.beard_c)
         p.rect(3, hy + 10, 6, hy + 10, k.beard_c)
-    # hair
+    _hair_profile(p, hy, k, sk)
+    hat_profile(d, hx, hy, f, k)
+
+
+def _hair_profile(p, hy, k, sk):
+    hs, hc = k.hair, k.hair_c
     if hs == 'bald':
         p.ell(-4, hy + 6, 0, hy + 11, hc)
         p.px(2, hy + 2, mix(sk, (255, 255, 255), 0.4))
@@ -246,7 +289,28 @@ def head_profile(d, hx, hy, f, k, mouth=0, blink=False):
     else:   # short
         p.ell(-6, hy, 3, hy + 11, hc)
         p.rect(0, hy + 1, 5, hy + 3, hc)
-    hat_profile(d, hx, hy, f, k)
+
+
+def head_front(d, hx, hy, k, mouth=0, blink=False):
+    """A head turned all the way round to face the camera (used for the nopperabō's reveal)."""
+    sk, hc = k.skin, k.hair_c
+    E(d, hx - 6, hy, hx + 6, hy + 15, sk)
+    R(d, hx - 7, hy + 7, hx - 6, hy + 9, k.skin_dk)
+    R(d, hx + 6, hy + 7, hx + 7, hy + 9, k.skin_dk)
+    if k.hair in ('chonmage', 'topknot_band'):
+        E(d, hx - 6, hy - 1, hx + 6, hy + 5, hc)
+        E(d, hx - 3, hy, hx + 3, hy + 3, SHAVED)
+        R(d, hx - 1, hy - 4, hx + 1, hy - 1, hc)
+    elif k.hair != 'bald':
+        E(d, hx - 7, hy - 1, hx + 7, hy + 6, hc)
+    if k.get('faceless'):
+        PX(d, hx - 2, hy + 6, mix(sk, (255, 255, 255), 0.5))
+        PX(d, hx - 3, hy + 7, mix(sk, (255, 255, 255), 0.35))
+        R(d, hx - 1, hy + 9, hx + 1, hy + 9, shade(sk, 0.94))
+        return
+    for ex in (-3, 2):
+        R(d, hx + ex, hy + 7, hx + ex + 1, hy + 8 if not blink else hy + 7, C['dark'])
+    R(d, hx - 1, hy + 12, hx + 1, hy + 12 + (1 if mouth else 0), C['mouth'])
 
 
 def hat_profile(d, hx, hy, f, k):
@@ -276,6 +340,28 @@ def hat_profile(d, hx, hy, f, k):
     elif h == 'headband':
         p.rect(-6, hy + 4, 5, hy + 5, hc)
         p.rect(-8, hy + 5, -6, hy + 9, hc)
+    elif h == 'tokin':
+        p.poly([(0, hy + 1), (5, hy + 1), (4, hy - 3), (1, hy - 3)], (30, 26, 30))
+    elif h == 'santa':
+        p.poly([(-6, hy + 4), (5, hy + 4), (3, hy - 3), (-8, hy - 7)], (200, 40, 44))
+        p.rect(-6, hy + 3, 5, hy + 5, (246, 244, 240))
+        p.ell(-12, hy - 10, -8, hy - 6, (246, 244, 240))
+    elif h == 'bowl':
+        p.ell(-12, hy - 6, 11, hy + 11, (128, 64, 44))
+        p.ell(-8, hy - 4, 4, hy + 3, (168, 92, 62))
+        p.rect(-12, hy + 8, 11, hy + 10, (90, 40, 30))
+        p.rect(-3, hy - 8, 3, hy - 6, (110, 54, 38))
+        p.px(-4, hy - 2, (220, 160, 120))
+    elif h == 'crescent':
+        p.ell(-8, hy - 2, 6, hy + 8, (34, 32, 36))
+        p.rect(-9, hy + 6, 4, hy + 8, (50, 46, 52))
+        p.line([(-9, hy - 10), (-3, hy - 4), (3, hy - 3), (9, hy - 5), (13, hy - 11)], (236, 196, 70), 2)
+    elif h == 'hitai':
+        p.poly([(2, hy + 1), (6, hy + 1), (4, hy + 4)], (244, 244, 246))
+        p.rect(-5, hy + 2, 2, hy + 2, (244, 244, 246))
+    if k.get('snowy') and h == 'kasa':
+        for xx in range(-12, 13, 3):
+            p.px(xx, hy + 3 - abs(xx) // 3, (250, 252, 255))
 
 
 # ============================================================================ seated bodies (from behind)
@@ -287,14 +373,20 @@ def body_back(d, sx, k, dy=0, t=0.0):
     sh, hip = (11, 15) if wide else (9, 12)
     if k.kind == 'raijin':
         sh, hip = 11, 13
+    sh, hip = sh + k.get('wide', 0), hip + k.get('wide', 0)
     # torso
     if b == 'loincloth':
         PG(d, [(sx - sh, top), (sx + sh, top), (sx + hip, 124), (sx + hip, 138), (sx - hip, 138), (sx - hip, 124)], k.skin)
         PG(d, [(sx + sh - 3, top), (sx + sh, top), (sx + hip, 124), (sx + hip, 138), (sx + hip - 4, 138)], k.skin_dk)
-        R(d, sx - hip, 128, sx + hip, 138, (232, 184, 60))
-        for x in range(sx - hip + 2, sx + hip, 4):
-            R(d, x, 129, x + 1, 137, (60, 40, 30))
-        R(d, sx - hip, 127, sx + hip, 128, (200, 60, 50))
+        if k.get('mawashi'):
+            R(d, sx - hip, 128, sx + hip, 138, k.mawashi)
+            R(d, sx - 2, 128, sx + 1, 138, shade(k.mawashi, 0.7))
+            R(d, sx - hip, 127, sx + hip, 128, shade(k.mawashi, 1.25))
+        else:
+            R(d, sx - hip, 128, sx + hip, 138, (232, 184, 60))
+            for x in range(sx - hip + 2, sx + hip, 4):
+                R(d, x, 129, x + 1, 137, (60, 40, 30))
+            R(d, sx - hip, 127, sx + hip, 128, (200, 60, 50))
         for s in (-1, 1):
             R(d, sx + s * (sh + 1) - (2 if s > 0 else 2), top + 3, sx + s * (sh + 4), 132, k.skin_dk if s > 0 else k.skin)
         return
@@ -308,6 +400,9 @@ def body_back(d, sx, k, dy=0, t=0.0):
     else:
         R(d, sx - 14, top + 3, sx - 11, 132, shade(c1, 0.88))
         R(d, sx + 11, top + 3, sx + 14, 132, c2)
+    if k.get('bib'):                        # a Jizō's red bib, tied at the back
+        R(d, sx - 7, top, sx + 7, top + 2, k.bib)
+        R(d, sx - 1, top + 2, sx + 1, top + 5, k.bib)
     # details by style
     if b == 'kimono':
         R(d, sx - hip + 1, 126, sx + hip - 1, 129, k.sash)
@@ -385,9 +480,18 @@ def draw_seated(d, sx, k, st, t):
     elif k.kind == 'gfox':
         draw_gfox_seated(d, sx, k, st, t)
         return
+    elif k.kind == 'cat':
+        draw_cat_seated(d, sx, k, st, t)
+        return
+    elif k.kind == 'rabbit':
+        draw_rabbit_seated(d, sx, k, st, t)
+        return
     else:
         if k.kind == 'raijin':
-            draw_drum_ring(d, sx, hy + 6, t)
+            if k.get('ring') == 'bag':
+                draw_wind_bag(d, sx, hy + 6, t)
+            else:
+                draw_drum_ring(d, sx, hy + 6, t)
         if k.get('paper') and head == 'back':
             draw_newspaper_back(d, sx, dy, hy)
         body_back(d, sx, k, dy, t)
@@ -395,10 +499,20 @@ def draw_seated(d, sx, k, st, t):
             pass
     if k.prop == 'staff_lean':
         pass
+    neck, ndx = st.get('neck', 0) or 0, st.get('neck_dx', 0) or 0
+    hx = sx
+    if neck or ndx:                          # a rokurokubi: the head rises (and wanders) on a long neck
+        hy -= int(neck)
+        hx = sx + int(ndx)
+        pts = bez((sx, 114 + dy), (sx, 104 + dy - neck * 0.5), (hx - ndx * 0.2, hy + 30), (hx, hy + 12), 12)
+        LN(d, pts, k.skin_dk, 5)
+        LN(d, pts, k.skin, 3)
     if head == 'back':
-        head_back(d, sx, hy, k)
+        head_back(d, hx, hy, k)
+    elif head == 'front':
+        head_front(d, hx, hy, k, st.get('mouth', 0), st.get('blink', False))
     else:
-        head_profile(d, sx, hy, 1 if head == 'right' else -1, k, st.get('mouth', 0), st.get('blink', False))
+        head_profile(d, hx, hy, 1 if head == 'right' else -1, k, st.get('mouth', 0), st.get('blink', False))
     if k.get('paper'):
         # his hands on the edges of the newspaper (the sheet itself is drawn behind him)
         R(d, sx - 15, 112 + dy, sx - 12, 118 + dy, k.skin)
@@ -457,11 +571,21 @@ def draw_walker(d, x, fy, f, k, st, t):
     if kind == 'gfox':
         draw_gfox_walk(d, cx, fy, f, k, st, t)
         return
+    if kind == 'cat':
+        draw_cat_walk(d, cx, fy, f, k, st, t)
+        return
+    if kind == 'rabbit':
+        draw_rabbit_walk(d, cx, fy, f, k, st, t)
+        return
     small = k.size < 1.0
     top = fy - (34 if small else 48) - bob
     hy = top - (13 if small else 14)
     if kind == 'raijin':
-        draw_drum_ring(d, cx - f * 2, hy + 10, t)
+        if k.get('ring') == 'bag':
+            draw_wind_bag(d, cx - f * 2, hy + 10, t)
+        else:
+            draw_drum_ring(d, cx - f * 2, hy + 10, t)
+    w_ = k.get('wide', 0)
     # back props
     if k.prop == 'box':
         pass
@@ -491,10 +615,13 @@ def draw_walker(d, x, fy, f, k, st, t):
             p.rect(-7 + off * 0.7, fy, -1 + off * 0.7, fy, (110, 74, 46))
     # body
     if b == 'loincloth':
-        p.poly([(-7, top), (7, top), (8, fy - 14), (-8, fy - 14)], k.skin)
-        p.rect(-8, fy - 18, 8, fy - 10, (232, 184, 60))
-        for xx in (-6, -2, 2, 6):
-            p.rect(xx, fy - 17, xx, fy - 11, (60, 40, 30))
+        p.poly([(-7 - w_, top), (7 + w_, top), (8 + w_, fy - 14), (-8 - w_, fy - 14)], k.skin)
+        if k.get('mawashi'):
+            p.rect(-8 - w_, fy - 18, 8 + w_, fy - 10, k.mawashi)
+        else:
+            p.rect(-8, fy - 18, 8, fy - 10, (232, 184, 60))
+            for xx in (-6, -2, 2, 6):
+                p.rect(xx, fy - 17, xx, fy - 11, (60, 40, 30))
     elif b in ('suit',):
         p.poly([(-6, top), (6, top), (7, fy - 14), (-7, fy - 14)], c1)
         p.rect(1, top, 3, top + 6, (238, 236, 230))
@@ -517,7 +644,9 @@ def draw_walker(d, x, fy, f, k, st, t):
             p.rect(-13 + i, fy - 2 - i * 2, 11 - i, fy - i * 2, lc)
     else:
         wide = b in ('kariginu', 'robe_wide')
-        p.poly([(-7, top), (7, top), (9 if not wide else 11, fy - 4), (-9 if not wide else -11, fy - 4)], c1)
+        p.poly([(-7 - w_, top), (7 + w_, top), ((9 if not wide else 11) + w_, fy - 4), ((-9 if not wide else -11) - w_, fy - 4)], c1)
+        if k.get('bib'):
+            p.poly([(-1, top), (7, top), (4, top + 7)], k.bib)
         p.poly([(-7, top), (-4, top), (-6, fy - 4), (-9, fy - 4)], c2)
         if b == 'kimono':
             p.rect(-7, top + 15, 7, top + 18, k.sash)
@@ -571,6 +700,21 @@ def draw_walker(d, x, fy, f, k, st, t):
     elif pr == 'swords':
         p.line([(-4, top + 15), (-13, top + 11)], (40, 30, 34), 2)
         p.line([(-4, top + 17), (-10, top + 15)], (40, 30, 34), 2)
+    elif pr == 'banner':                     # Momotarō's flag
+        p.line([(-8, fy - 2), (-8, fy - 84)], (120, 90, 60), 1)
+        p.rect(-7, fy - 84, -1, fy - 58, (246, 242, 232))
+        p.ell(-6, fy - 82, -2, fy - 78, (240, 150, 170))
+    elif pr == 'rod':                        # Ebisu's fishing rod and his sea bream
+        p.line([(8, top + 14), (22, top - 26)], (150, 120, 70), 1)
+        p.ell(6, top + 16, 18, top + 22, (220, 80, 80))
+        p.poly([(18, top + 19), (22, top + 16), (22, top + 22)], (220, 80, 80))
+        p.px(8, top + 18, C['dark'])
+    elif pr == 'sack':                       # Hotei's sack, over the shoulder
+        p.ell(-16, top - 4, -2, top + 14, (220, 200, 160))
+        p.line([(-4, top + 2), (2, top + 6)], (160, 130, 90))
+    elif pr == 'feather_fan':
+        p.poly([(8, top + 12), (13, top + 1), (18, top + 3), (17, top + 12)], (236, 232, 222))
+        p.line([(8, top + 12), (11, top + 16)], (110, 80, 50))
     # head
     head_profile(d, cx, hy, f, k, st.get('mouth', 0), st.get('blink', False))
 
@@ -695,20 +839,29 @@ def draw_gfox_seated(d, sx, k, st, t):
     dy = st.get('dy', 0)
     hy = 97 + dy + st.get('hdy', 0)
     sw = math.sin(t * 1.3)
-    for i in range(9):
-        a = math.pi * (0.12 + 0.76 * i / 8)
+    fur, fur_dk, lt = k.get('fur', (244, 240, 236)), k.get('fur_dk', (214, 210, 206)), k.get('fur_lt', (255, 255, 255))
+    tip, marks = k.get('tip', (200, 70, 70)), k.get('marks', (210, 60, 60))
+    nt = k.get('ntails', 9)
+    for i in range(nt):
+        a = math.pi * (0.12 + 0.76 * i / 8) if nt > 1 else math.pi * 0.2
         r = 24 + 2 * math.sin(t * 1.1 + i)
         ex, ey = sx + r * math.cos(a) * 1.05, 126 - r * 0.9 * math.sin(a)
         fox_tail(d, [(sx, 132), (sx + (ex - sx) * 0.3, 130), (sx + (ex - sx) * 0.8, ey + 8 + sw), (ex, ey)],
-                 c=(244, 240, 236), tipc=(250, 250, 250), w=0.55)
+                 c=fur, tipc=k.get('tail_tip', (250, 250, 250)), w=0.55 if nt > 1 else 0.9)
     body_back(d, sx, k, dy, t)
     head = st.get('head', 'back')
     if head == 'back':
-        fox_head_back(d, sx, hy, t, fur=(244, 240, 236), fur_dk=(214, 210, 206), tip=(200, 70, 70))
+        fox_head_back(d, sx, hy, t, fur=fur, fur_dk=fur_dk, tip=tip)
+        if k.hat == 'wataboshi':
+            E(d, sx - 9, hy - 2, sx + 9, hy + 13, (248, 248, 246))
+            R(d, sx - 9, hy + 8, sx + 9, hy + 13, (248, 248, 246))
     else:
-        fox_head_profile(d, sx, hy, 1 if head == 'right' else -1, t, st.get('mouth', 0), fur=(244, 240, 236),
-                         fur_dk=(214, 210, 206), lt=(255, 255, 255), tip=(200, 70, 70), marks=(210, 60, 60),
-                         blink=st.get('blink', False))
+        fox_head_profile(d, sx, hy, 1 if head == 'right' else -1, t, st.get('mouth', 0), fur=fur,
+                         fur_dk=fur_dk, lt=lt, tip=tip, marks=marks, blink=st.get('blink', False))
+        if k.hat == 'wataboshi':
+            p = Pen(d, sx, 1 if head == 'right' else -1)
+            p.ell(-10, hy - 2, 4, hy + 12, (248, 248, 246))
+            p.rect(-10, hy + 6, -2, hy + 14, (248, 248, 246))
 
 
 def draw_gfox_walk(d, cx, fy, f, k, st, t):
@@ -984,3 +1137,170 @@ def draw_okuni_dance(d, x, fy, st, t):
     tx, ty = 12 + 2 * a, fy - 66 - 4 * a
     p.poly([(9, fy - 40), (tx, ty), (tx + 8, ty - 6), (tx + 9, ty + 3)], (232, 70, 60))
     p.line([(tx, ty), (tx + 8, ty - 6)], (250, 220, 120))
+
+
+# ============================================================================ Season 2 folk
+def draw_wind_bag(d, cx, cy, t):
+    """Fūjin's bag of winds: a long white sack held over his head, billowing in an arc from shoulder to shoulder."""
+    w = 1.2 * math.sin(t * 2.3)
+    outer, inner = [], []
+    for i in range(15):
+        a = math.pi * (1.0 + i / 14)
+        r = 21 + (1.5 * math.sin(t * 3 + i * 0.9) if 3 < i < 11 else 0)
+        outer.append((cx + r * math.cos(a), cy + 2 + r * 0.8 * math.sin(a) + (w if i == 7 else 0)))
+        inner.append((cx + (r - 6) * math.cos(a), cy + 2 + (r - 6) * 0.8 * math.sin(a)))
+    PG(d, outer + inner[::-1], (236, 236, 226))
+    LN(d, inner, (196, 196, 186))
+    for (x, y) in (outer[0], outer[-1]):           # the knotted ends at his shoulders
+        E(d, x - 3, y - 2, x + 3, y + 4, (220, 220, 210))
+    for i in range(3):
+        a = t * 3 + i * 2.1
+        x0 = cx + 24 + 5 * i
+        LN(d, [(x0, cy - 12 + i * 6), (x0 + 6 + 2 * math.sin(a), cy - 13 + i * 6), (x0 + 12, cy - 11 + i * 6)],
+           (220, 230, 240))
+
+
+CAT, CAT_DK, CAT_LT = (150, 140, 130), (104, 96, 92), (236, 230, 220)
+
+
+def cat_head_back(d, hx, hy, c=CAT, dk=CAT_DK):
+    PG(d, [(hx - 7, hy + 4), (hx - 6, hy - 4), (hx - 2, hy + 1)], c)
+    PG(d, [(hx + 7, hy + 4), (hx + 6, hy - 4), (hx + 2, hy + 1)], c)
+    E(d, hx - 7, hy, hx + 7, hy + 13, c)
+    for yy in (hy + 2, hy + 5, hy + 8):
+        R(d, hx - 3, yy, hx + 3, yy, dk)
+
+
+def cat_head_profile(d, hx, hy, f, mouth=0, blink=False, c=CAT, dk=CAT_DK, lt=CAT_LT):
+    p = Pen(d, hx, f)
+    p.poly([(-6, hy + 4), (-4, hy - 4), (0, hy + 1)], c)
+    p.poly([(-1, hy + 3), (2, hy - 4), (4, hy + 2)], c)
+    p.ell(-7, hy, 6, hy + 13, c)
+    p.ell(2, hy + 7, 9, hy + 13, lt)
+    p.px(9, hy + 8, (200, 120, 130))
+    for yy in (hy + 2, hy + 5):
+        p.rect(-6, yy, -2, yy, dk)
+    if blink:
+        p.rect(2, hy + 6, 4, hy + 6, C['dark'])
+    else:
+        p.rect(3, hy + 5, 4, hy + 7, (120, 170, 90))
+        p.px(4, hy + 6, C['dark'])
+    p.line([(7, hy + 10), (12, hy + 9)], (230, 226, 220))
+    p.line([(7, hy + 11), (12, hy + 12)], (230, 226, 220))
+    if mouth:
+        p.rect(6, hy + 12, 8, hy + 12, (110, 40, 40))
+
+
+def draw_cat_seated(d, sx, k, st, t):
+    dy = st.get('dy', 0)
+    hy = 99 + dy + st.get('hdy', 0)
+    sw = math.sin(t * 1.7)
+    tail = bez((sx + 8, 134), (sx + 20, 136), (sx + 20 + 3 * sw, 118), (sx + 15 + 2 * sw, 108), 14)
+    LN(d, tail, CAT_DK, 3)
+    E(d, sx - 11, 112 + dy, sx + 11, 139, CAT)
+    for yy in range(116 + dy, 136, 5):
+        R(d, sx - 8, yy, sx + 8, yy + 1, CAT_DK)
+    head = st.get('head', 'back')
+    if head == 'back':
+        cat_head_back(d, sx, hy)
+    else:
+        cat_head_profile(d, sx, hy, 1 if head == 'right' else -1, st.get('mouth', 0), st.get('blink', False))
+
+
+def draw_cat_walk(d, cx, fy, f, k, st, t):
+    ph = st.get('phase', 0.0)
+    s_ = math.sin(ph * math.pi)
+    p = Pen(d, cx, f)
+    p.line([(-12, fy - 14), (-18, fy - 20), (-17, fy - 30)], CAT_DK, 3)
+    for sgn in (1, -1):
+        off = 2.5 * s_ * sgn
+        p.rect(-9 + off, fy - 7, -7 + off, fy, CAT_DK)
+        p.rect(5 + off, fy - 7, 7 + off, fy, CAT_DK)
+    p.ell(-12, fy - 18, 9, fy - 5, CAT)
+    for xx in (-8, -4, 0):
+        p.rect(xx, fy - 17, xx + 1, fy - 12, CAT_DK)
+    cat_head_profile(d, cx + f * 8, fy - 27, f, st.get('mouth', 0), st.get('blink', False))
+
+
+RAB, RAB_DK, RAB_IN = (240, 238, 234), (208, 204, 200), (236, 170, 180)
+
+
+def draw_rabbit_seated(d, sx, k, st, t):
+    dy = st.get('dy', 0)
+    hy = 103 + dy + st.get('hdy', 0)
+    E(d, sx + 7, 128, sx + 14, 135, (250, 250, 248))
+    E(d, sx - 11, 113 + dy, sx + 11, 139, RAB)
+    E(d, sx + 3, 115 + dy, sx + 11, 137, RAB_DK)
+    if k.get('c1'):
+        R(d, sx - 11, 120 + dy, sx + 11, 130, k.c1)          # a little happi coat
+        R(d, sx - 11, 120 + dy, sx + 11, 121 + dy, k.c2)
+    head = st.get('head', 'back')
+    ear = math.sin(t * 2.0) * 1.0
+    if head == 'back':
+        for s_ in (-1, 1):
+            E(d, sx + s_ * 4 - 2, hy - 16 + ear * s_, sx + s_ * 4 + 2, hy + 3, RAB)
+        E(d, sx - 7, hy, sx + 7, hy + 12, RAB)
+    else:
+        f = 1 if head == 'right' else -1
+        p = Pen(d, sx, f)
+        p.ell(-4, hy - 17 + ear, 0, hy + 3, RAB)
+        p.ell(-3, hy - 15 + ear, -1, hy, RAB_IN)
+        p.ell(-1, hy - 15, 3, hy + 3, RAB_DK)
+        p.ell(-7, hy, 6, hy + 12, RAB)
+        p.ell(3, hy + 6, 8, hy + 11, (250, 250, 248))
+        p.px(8, hy + 7, (210, 110, 130))
+        if st.get('blink'):
+            p.rect(2, hy + 5, 4, hy + 5, C['dark'])
+        else:
+            p.rect(3, hy + 4, 4, hy + 6, (190, 40, 50))
+        if st.get('mouth'):
+            p.rect(6, hy + 10, 7, hy + 11, (110, 40, 40))
+        if st.get('tears'):
+            p.px(4, hy + 8, (150, 200, 240))
+            p.px(4, hy + 9 + int(t * 6) % 3, (150, 200, 240))
+
+
+def draw_rabbit_walk(d, cx, fy, f, k, st, t):
+    ph = st.get('phase', 0.0)
+    hop = abs(math.sin(ph * math.pi)) * 4
+    p = Pen(d, cx, f)
+    y = fy - hop
+    p.ell(-10, y - 8, -4, y - 2, (250, 250, 248))
+    p.ell(-9, y - 20, 7, y, RAB)
+    if k.get('c1'):
+        p.rect(-8, y - 15, 6, y - 7, k.c1)
+    p.ell(-2, y - 46, 2, y - 26, RAB)
+    p.ell(-1, y - 44, 1, y - 28, RAB_IN)
+    p.ell(-6, y - 31, 7, y - 18, RAB)
+    p.rect(3, y - 27, 4, y - 25, (190, 40, 50))
+    p.px(7, y - 23, (210, 110, 130))
+
+
+ORO, ORO_DK, ORO_LT = (98, 116, 84), (66, 80, 58), (150, 170, 120)
+
+
+def draw_orochi(d, s, t, door_open=1.0):
+    """Yamata no Orochi: up to eight heads crowding through the doorway, each on its own neck."""
+    n = int(s.get('heads', 1) or 1)
+    talk = s.get('mouth', 0)
+    spots = [(40, 98), (28, 80), (52, 114), (20, 106), (46, 72), (62, 90), (12, 88), (34, 122)]
+    for i in range(min(8, n) - 1, -1, -1):
+        hx, hy = spots[i]
+        bob = 2 * math.sin(t * 1.6 + i * 1.3)
+        hy += bob
+        neck = bez((-6, hy + 14 + i), (6, hy + 18), (hx - 14, hy + 6), (hx - 4, hy + 2), 12)
+        LN(d, neck, ORO_DK, 9)
+        LN(d, neck, ORO, 7)
+        for j in range(2, 11, 3):
+            PX(d, neck[j][0], neck[j][1] - 2, ORO_LT)
+        p = Pen(d, hx, 1)
+        p.ell(-6, hy - 5, 8, hy + 6, ORO)
+        p.poly([(6, hy - 3), (18, hy), (17, hy + 3), (6, hy + 5)], ORO)
+        open_ = 3 if (talk and i == 0) or (i > 0 and (t * 2 + i) % 3 < 0.4) else 0
+        if open_:
+            p.poly([(6, hy + 3), (17, hy + 3), (15, hy + 3 + open_), (6, hy + 5)], (150, 40, 50))
+        p.rect(3, hy - 3, 5, hy - 2, (230, 40, 40))
+        p.px(4, hy - 3, (255, 210, 120))
+        p.line([(-4, hy - 4), (4, hy - 6)], ORO_LT)
+        if (t * 1.3 + i) % 4 < 0.3:
+            p.line([(18, hy + 1), (22, hy), (24, hy - 1)], (200, 50, 60))

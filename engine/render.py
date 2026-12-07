@@ -37,7 +37,8 @@ def seigaiha(w, h, c1=(30, 34, 66), c2=(44, 52, 96), c3=(60, 70, 120)):
 
 
 class Framer:
-    def __init__(self, tl, fmt, words, facts, plan, hook=None, cam=None, subject=None, tail=0.0, outro=None):
+    def __init__(self, tl, fmt, words, facts, plan, hook=None, cam=None, subject=None, tail=0.0, outro=None,
+                 footer='full episode on the channel'):
         self.tl, self.fmt, self.plan, self.hook, self.subject = tl, fmt, plan, hook, subject
         self.tail, self.outro = tail, outro
         if tail > 0:
@@ -59,7 +60,7 @@ class Framer:
             t1 = text_img('TIMESLIP RAMEN · タイムスリップ・ラーメン', (240, 220, 180), shadow=(20, 16, 30))
             lab = lab.convert('RGBA')
             lab.alpha_composite(t1, ((360 - t1.width) // 2, 597))
-            t2 = text_img('full episode on the channel', (190, 196, 220), shadow=(20, 16, 30))
+            t2 = text_img(footer or '', (190, 196, 220), shadow=(20, 16, 30))
             lab.alpha_composite(t2, ((360 - t2.width) // 2, 616))
             self.base = np.asarray(lab.convert('RGB')).copy()
             self.path = self._cam_path()
@@ -92,6 +93,9 @@ class Framer:
                         tgt = xa
             elif i == 0 or not any(l['t1'] + 1.2 > t >= l['t0'] for l in tl.lines):
                 tgt = s0  # nobody has spoken for a moment: back to the visitor
+            force = [x for (a, b, x) in getattr(tl, 'cam_force', ()) if a <= t < b]
+            if force:
+                tgt = force[-1]
             tgt = clamp(tgt, 60, 260)
             if cur is None or i in cuts:
                 cur = tgt
@@ -160,7 +164,7 @@ _JOB = {}
 def _worker(k, f0, f1, path):
     j = _JOB
     fr = Framer(j['tl'], j['fmt'], j['words'], j['facts'], j['plan'], j.get('hook'), j.get('cam'),
-                j.get('subject'), j.get('tail', 0.0), j.get('outro'))
+                j.get('subject'), j.get('tail', 0.0), j.get('outro'), j.get('footer', 'full episode on the channel'))
     W_, H_ = (640, 360) if j['fmt'] == 'landscape' else (360, 640)
     OW, OH = W_ * 3, H_ * 3
     tmp = path[:-4] + '.tmp.mp4'
@@ -191,7 +195,8 @@ def loudnorm(wav, target):
 
 
 def render(tl, out_path, fmt, words, facts, plan, music, music_start=0.0, music_at=0.0, hook=None, cam=None, subject=None,
-           workers=2, crf=20, preset='veryfast', target_lufs=-16, log=print, seed=1, tail=0.0, outro=None):
+           workers=2, crf=20, preset='veryfast', target_lufs=-16, log=print, seed=1, tail=0.0, outro=None,
+           footer='full episode on the channel'):
     os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
     base = out_path[:-4]
     t0 = time.time()
@@ -203,7 +208,7 @@ def render(tl, out_path, fmt, words, facts, plan, music, music_start=0.0, music_
     log(f'  audio {total:.1f}s in {time.time() - t0:.0f}s')
     _JOB.clear()
     _JOB.update(tl=tl, fmt=fmt, words=words, facts=facts, plan=plan, hook=hook, cam=cam, subject=subject, crf=crf,
-                preset=preset, tail=tail, outro=outro)
+                preset=preset, tail=tail, outro=outro, footer=footer)
     nseg = max(1, workers)
     bounds = [int(n * k / nseg) for k in range(nseg + 1)]
     parts = [f'{base}.part{k}.mp4' for k in range(nseg)]

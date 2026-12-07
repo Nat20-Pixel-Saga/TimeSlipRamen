@@ -1,0 +1,21 @@
+# Season 2 · Short 56
+@weather snow
+@music last_bowl
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter ebisu 4 from=sea speed=45
+> prop tai seat=4 dx=-2
+> wait 0.3
+> short 56 start
+ebisu: I'm the god of fishermen and shopkeepers. I brought my own fish.
+haru: Tai ramen, then. [w:tai]
+> unprop tai
+> serve ebisu tai 1.0
+ebisu: Medetai! [w:medetai]
+gen>kon: ...Did a god just make a fish pun?
+kon: It's his festival. He's allowed.
+> short 56 end
+> wait 2

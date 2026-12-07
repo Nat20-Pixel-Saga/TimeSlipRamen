@@ -1,0 +1,25 @@
+# Season 2 · Short 42
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter tsuru 4 from=snow_mtn speed=35
+> wait 0.3
+> short 42 start
+tsuru: Ramen, please. And a screen. No one may watch me eat.
+haru: Of course.
+> prop screen seat=4 dx=0
+> serve tsuru shoyu 1.0
+kon>gen: Gen-san. Don't.
+> look gen left 2.5 &
+gen: ...She's a crane.
+> sfx flap
+> vanish tsuru
+> prop cloth seat=4 dx=-6
+> prop feather seat=4 dx=4 fall=1.5
+kon: She paid. In silk.
+> short 42 end
+> wait 2

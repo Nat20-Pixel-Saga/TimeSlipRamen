@@ -79,6 +79,9 @@ class Timeline:
         self.teaser = None
         self.nameplates_done = set()
         self.cam_hint = []       # (t0, t1, x) where the action is (for Shorts)
+        self.dims = []           # (t0, t1, k, fade): the room darkens (Amaterasu)
+        self.cam_force = []      # (t0, t1, x): `> cam x dur` in a script: Shorts look there
+        self.gusts = []          # (t0, t1, k): wind and snow blowing through (Fūjin)
 
     # ================================================================ building helpers
     def _seg(self, who, t0, t1, fn):
@@ -620,7 +623,39 @@ class Timeline:
         self._mod(who, c, 1e9, 'tongue', 0)
         return c
 
-    def c_appear(self, c, who, where):
+    def c_dim(self, c, k='0.8', dur='4', fade='1.2'):
+        """The room darkens to k (0-1) for dur seconds, then brightens over fade."""
+        self.dims.append((c, c + float(dur), float(k), float(fade)))
+        return c
+
+    def c_gust(self, c, k='1', dur='2'):
+        self.gusts.append((c, c + float(dur), float(k)))
+        self._sfx('wind', c)
+        return c
+
+    def c_opendoor(self, c, dur='6', view='street', rattle='1'):
+        """Open the door and keep it open (something too big to come in)."""
+        self.door(c, c + float(dur), view, rattle == '1')
+        return c + 0.5
+
+    def c_stretch(self, c, who, neck='0', dx='0', dur='1.0'):
+        """A rokurokubi's neck: ease the head up by `neck` px and across by `dx` px over dur seconds."""
+        n1, x1 = float(neck), float(dx)
+        n0 = self._modval(self.mods.get(who, []), c - 1e-3, 'neck', 0) or 0
+        x0 = self._modval(self.mods.get(who, []), c - 1e-3, 'neck_dx', 0) or 0
+        steps = 12
+        for i in range(1, steps + 1):
+            u = ease(i / steps)
+            tt = c + float(dur) * i / steps
+            self._mod(who, tt, 1e9, 'neck', n0 + (n1 - n0) * u)
+            self._mod(who, tt, 1e9, 'neck_dx', x0 + (x1 - x0) * u)
+        return c + float(dur)
+
+    def c_paperfly(self, c, x='200', dur='1.6'):
+        self.props.append(dict(t0=c, t1=c + float(dur), name='paperfly', x=float(x)))
+        return c
+
+    def c_appear(self, c, who, where, puff='1'):
         k, x = self._where(where)
         if k == 'seat':
             self.sit(who, x, c)
@@ -628,9 +663,10 @@ class Timeline:
             yy = 147 if self.kind(who) == 'zashiki' else 170
             self.hold(who, c, 1e9, mode='stand' if self.kind(who) != 'dog' else 'floor', x=x, y=yy, f=1)
             self.seat[who] = x
-        self.props.append(dict(t0=c, t1=c + 0.8, name='smoke', x=x, y=120, k=0.6))
-        self._sfx('sparkle', c)
-        return c + 0.8
+        if puff == '1':
+            self.props.append(dict(t0=c, t1=c + 0.8, name='smoke', x=x, y=120, k=0.6))
+            self._sfx('sparkle', c)
+        return c + (0.8 if puff == '1' else 0.0)
 
     def c_vanish(self, c, who):
         x = self.seat.get(who, 200)
@@ -788,6 +824,11 @@ class Timeline:
 
     def c_cam(self, c, x, dur='1e9'):
         self.cam_hint.append((c, c + float(dur), float(x)))
+        self.cam_force.append((c, c + float(dur), float(x)))
+        return c
+
+    def c_undim(self, c):
+        self.dims = [(t0, min(t1, c) if t0 <= c else t1, k, f) for (t0, t1, k, f) in self.dims]
         return c
 
     # ================================================================ frame state
@@ -872,7 +913,7 @@ class Timeline:
             rng = (hash(who) % 97) / 97.0
             c['blink'] = ((t + rng * 3.7) % 4.1) < 0.12
             for key in ('variant', 'paper', 'spilled', 'hat_off', 'tails', 'perk', 'reach', 'wobble', 'eye', 'tongue',
-                        'visible', 'pose_override'):
+                        'visible', 'pose_override', 'neck', 'neck_dx', 'heads', 'tears', 'hat_set'):
                 v = self._modval(mods, t, key)
                 if v is not None:
                     c[key] = v
@@ -924,6 +965,20 @@ class Timeline:
                     lift[i] = max(lift[i], 13 * k)
         st['noren'] = dict(lift=lift, gust=1.0 if st['door']['open'] > 0.5 and st['door']['outside'] in
                            ('storm', 'snow_mtn') else 0.0)
+        g = 0.0
+        for (t0, t1, k) in self.gusts:
+            if t0 <= t < t1:
+                g = max(g, k * min(1.0, (t - t0) / 0.4, (t1 - t) / 0.6))
+        if g > 0:
+            st['snowgust'] = g
+            st['noren']['gust'] = max(st['noren']['gust'], 2.5 * g)
+        dm = 0.0
+        for (t0, t1, k, fade) in self.dims:
+            if t0 <= t < t1 + fade:
+                u = 1.0 if t < t1 else 1.0 - (t - t1) / max(0.01, fade)
+                dm = max(dm, k * min(1.0, (t - t0) / 0.5) * u)
+        if dm > 0:
+            st['dim'] = dm
         st['bowls'] = [dict(x=b['x'], kind=b['kind'], floor=b.get('floor', False), y=b.get('y', 168),
                             steam=0 if b['kind'] in ('empty', 'cold', 'frozen') else clamp(1.0 - (t - b['t0']) / 50.0, 0.25, 1.0))
                        for b in self.bowls if b['t0'] <= t < b['t1']]
@@ -995,6 +1050,13 @@ class Timeline:
         if p['name'] == 'stack' and 'rate' in p:
             n = min(p.get('n', 47), int((t - p['t0']) * float(p['rate'])))
             return dict(p, n=n)
+        if p['name'] == 'paperfly':
+            return dict(p, u=clamp((t - p['t0']) / max(0.01, p['t1'] - p['t0']), 0, 1))
+        if p['name'] == 'feather' and 'fall' in p:
+            u = clamp((t - p['t0']) / float(p['fall']), 0, 1)
+            return dict(p, y=60 + (104 - 60) * u, x=p['x'] + 6 * math.sin(u * 7))
+        if p['name'] == 'petals':
+            return dict(p, k=min(1.0, (t - p['t0']) / 1.5))
         if p['name'] == 'paper' and 'draw' in p:
             return dict(p, wave=clamp((t - p['t0']) / float(p['draw']), 0, 1))
         return p

@@ -1,0 +1,19 @@
+# Season 2 · Short 40
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter kaguya 4 from=bamboo speed=30
+> wait 0.3
+> short 40 start
+kaguya: I'm going home to the Moon. I'd like ramen to take with me.
+haru: It'll be cold before you land.
+kaguya: That is my impossible request.
+> serve kaguya cupnoodle 0.8
+haru: Instant ramen. It's already been to space. Add hot water.
+kaguya: ...Can I get a refill on the Moon?
+> short 40 end
+> wait 2

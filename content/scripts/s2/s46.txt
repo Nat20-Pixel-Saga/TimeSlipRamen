@@ -1,0 +1,21 @@
+# Season 2 · Short 46
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter jizo 4 from=snow_mtn speed=30
+> wait 0.3
+> short 46 start
+jizo: Six bowls of soba, please. The others are waiting in the snow.
+haru: Toshikoshi soba. Long noodles for a long life. [w:toshikoshi]
+> serve jizo toshikoshi 1.0
+jizo: We can't pay. ...We brought mochi.
+> prop mochi seat=4 dx=-14
+> sfx bell
+> wait 0.6
+haru: Happy New Year. All six of you.
+> short 46 end
+> wait 2

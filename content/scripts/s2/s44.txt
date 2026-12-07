@@ -1,0 +1,22 @@
+# Season 2 · Short 44
+@weather snow
+@music snow_noren
+@present gen:6 kon:3 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter hearn 2 from=meiji speed=45
+> wait 0.3
+> short 44 start
+hearn: I collect Japan's ghost stories. Do you know any?
+haru: In here? Take your pick.
+> cam 96 3.2
+> wake kasa
+> cho eye=wide look=-2,1
+> look zashiki right 3 &
+> wait 1.4
+kon>hearn: Evening.
+hearn: ...I'm going to need a bigger notebook.
+> short 44 end
+> wait 2

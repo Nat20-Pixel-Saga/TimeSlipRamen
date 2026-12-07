@@ -1,0 +1,25 @@
+# Season 2 · Short 45
+@weather snow
+@music night_market
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> opendoor 40 view=storm rattle=1
+> wait 0.4
+> appear orochi x:40 puff=0
+> wait 0.4
+> short 45 start
+orochi: Eight bowls, please.
+haru: ...For one customer?
+> set orochi heads 3
+> wait 0.5
+> set orochi heads 8
+> sfx thunder
+orochi: Eight heads.
+> prop stack x=112 n=8 rate=6
+haru: Eight bowls. And no sake. [w:sake]
+orochi: ...Smart cook. You've read the story.
+> short 45 end
+> wait 2

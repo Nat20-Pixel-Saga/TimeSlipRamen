@@ -1,0 +1,25 @@
+# Season 2 · Short 36
+@weather snow
+@music night_market
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter momotaro 4 from=edo_road speed=55
+> wait 0.3
+> short 36 start
+momotaro: A table for four, please. Me, a dog, a monkey and a pheasant.
+haru: ...Where are the others?
+momotaro: Outside. They won't come in without dumplings.
+> serve momotaro dango 1.0
+haru: Kibi dango. [w:kibidango]
+> sfx bark
+> wait 0.35
+> sfx monkey
+> wait 0.35
+> sfx pheasant
+> wait 0.5
+gen: ...I'd follow him for those too.
+> short 36 end
+> wait 2

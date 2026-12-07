@@ -1,0 +1,24 @@
+# Season 2 · Short 29
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> set gen paper true
+> enter fujin 4 from=storm speed=60
+> wait 0.3
+> short 29 start
+> gust 0.9 2.2
+> paperfly 270 1.8
+> set gen paper false
+fujin>gen: My brother Raijin says your ramen is good!
+fujin: Something hot. Something the wind can't blow away!
+> serve fujin chikara 1.0
+haru: Chikara ramen. With mochi. Nothing moves mochi. [w:mochi]
+> eat fujin 1.4 1
+fujin: ...Mmf. [+0.2]
+gen: ...My newspaper is in Osaka.
+> short 29 end
+> wait 2

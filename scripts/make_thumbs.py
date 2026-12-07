@@ -35,7 +35,7 @@ def episode(n, out):
 
 def short(n, out):
     sh = SH.by_number(n)
-    tl = load_episode(sh['ep'])
+    tl = SH.load_timeline(sh)
     c = CAST[sh['who']]
     im, _ = T.thumb_short(tl, sh['who'], tl.short_windows(n), sh['hook'], c['name_jp'], c['name'], sh.get('cam'))
     p = os.path.join(out, f'timeslip-ramen-short{n:02d}-thumb.png')
@@ -66,7 +66,7 @@ def main():
     items = []
     for it in a.items:
         if it == 'all':
-            items += [f'ep{n:02d}' for n in range(1, 13)] + ['trailer'] + [f'short{n:02d}' for n in range(1, 29)]
+            items += [f'ep{n:02d}' for n in range(1, 13)] + ['trailer'] + [f'short{n:02d}' for n in range(1, 57)]
         elif it.startswith('thumbs-week-'):
             items += week_shorts(it[len('thumbs-'):])
         else:

@@ -1,0 +1,21 @@
+# Season 2 · Short 34
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> prop stack seat=4 dx=16 n=9
+> enter okiku 4 from=edo_town speed=35
+> wait 0.3
+> short 34 start
+okiku: One... two... three... four... five...
+okiku: ...six... seven... eight... nine...
+> dim 0.6 1.6 0.5
+> sfx whoosh
+okiku: ...ONE IS MISSING! [+0.3]
+haru: It's in the sink.
+okiku: ...Oh. [+0.6]
+> short 34 end
+> wait 2

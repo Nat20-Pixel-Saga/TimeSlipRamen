@@ -1,4 +1,4 @@
-"""Render one item: ep01..ep12, short01..short28, trailer.
+"""Render one item: ep01..ep12, short01..short56 (29-56: Season 2), trailer.
 
     python3 scripts/render_item.py ep01 --out out --workers 4
     python3 scripts/render_item.py short05 --out out
@@ -34,7 +34,7 @@ def episode(n, out, workers, limit=None):
 
 def short(n, out, workers):
     sh = SH.by_number(n)
-    tl = load_episode(sh['ep'])
+    tl = SH.load_timeline(sh)
     plan = SH.short_plan(tl, n)
     out_card = SH.outro(n)
     st = tl._state_of(sh['who'], plan[0][0] + 0.01)
@@ -44,7 +44,7 @@ def short(n, out, workers):
     path = os.path.join(out, f'timeslip-ramen-short{n:02d}.mp4')
     render(tl, path, 'short', WORDS, FACTS, plan, music, music_start=start, music_at=0.0, hook=sh['hook'], cam=cam,
            subject=sh['who'], workers=workers, target_lufs=-15, seed=100 + n,
-           tail=SH.OUTRO_S if out_card else 0.0, outro=out_card)
+           tail=SH.OUTRO_S if out_card else 0.0, outro=out_card, footer=SH.footer(n))
     return path
 
 

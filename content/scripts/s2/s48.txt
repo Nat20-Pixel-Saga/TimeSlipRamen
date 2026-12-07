@@ -1,0 +1,19 @@
+# Season 2 · Short 48
+@weather snow
+@music snow_noren
+@present gen:6 kon:2 mika:3
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=3 dx=-12
+> enter baku x:96 from=dream speed=24
+> wait 0.3
+> short 48 start
+mika: Tonight's my first dream of the year. It decides my luck. [w:hatsuyume]
+baku>mika: I'll make sure it's a good one.
+kon: Mount Fuji, a hawk, an eggplant. In that order.
+> serve mika nasu 1.0
+haru: Nasu ramen. That's one out of three. [w:nasu]
+gen: ...What does it mean if you dream about your taxi?
+> short 48 end
+> wait 2

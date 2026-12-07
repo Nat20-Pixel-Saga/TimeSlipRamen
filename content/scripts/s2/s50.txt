@@ -1,0 +1,23 @@
+# Season 2 · Short 50
+@weather snow
+@music last_bowl
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter hachikazuki 4 from=heian speed=35
+> wait 0.3
+> short 50 start
+hachikazuki: One ramen, please.
+haru: ...You already have a bowl.
+hachikazuki: It's been stuck on my head since I was a child.
+haru: Hold still.
+> haru 4
+> set hachikazuki hat_off true
+> prop coins seat=4 dx=0 n=16
+> sfx coins
+gen: ...It was full of gold.
+hachikazuki: So THAT's why it was so heavy.
+> short 50 end
+> wait 2

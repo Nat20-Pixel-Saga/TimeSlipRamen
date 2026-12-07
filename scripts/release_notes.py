@@ -11,7 +11,17 @@ TITLES = {
     'week-2': 'Week 2 · Mon 23 - Sun 29 Nov',
     'week-3': 'Week 3 · Mon 30 Nov - Sun 6 Dec',
     'week-4': 'Week 4 · Mon 7 - Sun 13 Dec (season finale)',
+    'week-5': 'Season 2 · Week 1 · Mon 14 - Sun 20 Dec',
+    'week-6': 'Season 2 · Week 2 · Mon 21 - Sun 27 Dec (solstice, Christmas)',
+    'week-7': 'Season 2 · Week 3 · Mon 28 Dec - Sun 3 Jan (New Year)',
+    'week-8': 'Season 2 · Week 4 · Mon 4 - Sun 10 Jan (season finale)',
 }
+S2_INTRO = [
+    "Season 2 · Snowy Nights: Shorts only, one visitor every day at 19:00 (CET), each with a vertical thumbnail "
+    "(`-thumb.png`, 1080x1920). They upload automatically (Nat20-Pixel-Saga, series `tsr-s1`).", "",
+    "Titles, descriptions (facts and sources), pinned comments and playlists are in "
+    "[`docs/upload-schedule.md`](https://github.com/" + os.environ.get('GITHUB_REPOSITORY', 'Nat20-Pixel-Saga/TimeSlipRamen')
+    + "/blob/main/docs/upload-schedule.md)."]
 INTROS = {
     'channel-kit': [
         "Everything for setting up the channel: `logo_800.png`, `banner_2560x1440.png`, `watermark_150.png`, the "
@@ -34,7 +44,8 @@ def title(tag):
 def notes(tag):
     with open(os.path.join(ROOT, 'docs', 'upload-schedule.json'), encoding='utf-8') as f:
         its = [i for i in json.load(f) if i['release'] == tag]
-    lines = INTROS.get(tag, WEEK_INTRO) + ['', '| When (CET) | Upload | Title | File |', '|---|---|---|---|']
+    intro = INTROS.get(tag) or (S2_INTRO if tag in ('week-5', 'week-6', 'week-7', 'week-8') else WEEK_INTRO)
+    lines = intro + ['', '| When (CET) | Upload | Title | File |', '|---|---|---|---|']
     for i in its:
         d = dt.date.fromisoformat(i['date']).strftime('%a %d %b')
         t = i['title'].replace('|', r'\|')

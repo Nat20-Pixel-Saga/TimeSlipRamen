@@ -1,0 +1,20 @@
+# Season 2 · Short 41
+@weather snow
+@music night_market
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter raiden 4 from=edo_town speed=40
+> wait 0.3
+> short 41 start
+raiden: Chanko nabe, please. [w:chanko]
+haru: That pot serves eight.
+raiden: Yes. For one.
+> serve raiden chanko 1.0
+> eat raiden 2 1
+kon>gen: ...He's finished already.
+raiden: Seconds. Two hundred and fifty-four wins make you hungry.
+> short 41 end
+> wait 2

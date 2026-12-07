@@ -1,0 +1,19 @@
+# Season 2 · Short 52
+@weather snow
+@music night_market
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter nobunaga 4 from=edo_castle speed=50
+> wait 0.3
+> short 52 start
+nobunaga: Bring me something sweet. From the other side of the world.
+haru: Konpeitō. Sugar stars. [w:konpeito]
+> serve nobunaga konpeito 1.0
+nobunaga: ...Where did these come from?
+haru: A Portuguese missionary gave you a flask of them. In 1569.
+gen: ...Don't tell Will Adams.
+> short 52 end
+> wait 2

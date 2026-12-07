@@ -150,15 +150,19 @@ class Overlay:
         key = ('name', card['id'], self.fmt)
         if key not in self._cache:
             l1 = f"{c['name_jp']}  {c['name']}"
-            l2 = f"{c['role']} · {c['era']}"
-            width = max(text_w(l1), text_w(l2)) + 24
-            im = Image.new('RGBA', (width + 1, 50), (0, 0, 0, 0))
+            l2 = [f"{c['role']} · {c['era']}"]
+            if self.fmt == 'short' and text_w(l2[0]) + 24 > 340:
+                l2 = [c['role'], c['era']]        # too wide for the vertical frame: role and era on two lines
+            width = max([text_w(l1)] + [text_w(x) for x in l2]) + 24
+            h = 46 + 18 * (len(l2) - 1)
+            im = Image.new('RGBA', (width + 1, h + 4), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
             d.fontmode = '1'
-            panel(d, 0, 0, width, 46, (30, 22, 30, 236), (226, 200, 140, 255), (96, 72, 62, 255))
+            panel(d, 0, 0, width, h, (30, 22, 30, 236), (226, 200, 140, 255), (96, 72, 62, 255))
             d.text((12, 6), c['name_jp'], font=FONT, fill=GOLD)
             d.text((12 + text_w(c['name_jp']) + 16, 6), c['name'], font=FONT, fill=CREAM)
-            d.text((12, 24), l2, font=FONT, fill=(190, 180, 170))
+            for i, x in enumerate(l2):
+                d.text((12, 24 + 18 * i), x, font=FONT, fill=(190, 180, 170))
             self._cache[key] = im
         im = _alpha(self._cache[key], card['u'])
         if self.fmt == 'landscape':
@@ -268,7 +272,7 @@ class Overlay:
     def _outro(self, canvas, o, a):
         """Shorts' end card: tomorrow's visitor at the top (in the hook's band), and a pointer to the full
         episode where the dialogue box sits."""
-        key = ('outro', o.get('next'), o['ep'])
+        key = ('outro', o.get('next'), o.get('ep'), o.get('season'))
         if key not in self._cache:
             lay = Image.new('RGBA', self.size, (0, 0, 0, 0))
             sh = (30, 20, 26)
@@ -278,7 +282,7 @@ class Overlay:
                         text_img(c['name'], (255, 240, 200), shadow=sh, scale=2),
                         text_img(f"{c['name_jp']} · {c['role']}", (214, 206, 194), shadow=sh)]
             else:
-                rows = [text_img('THE LAST VISITOR OF SEASON 1', (255, 186, 120), shadow=sh),
+                rows = [text_img(f"THE LAST VISITOR OF SEASON {o.get('season', 1)}", (255, 186, 120), shadow=sh),
                         text_img('Thank you!', (255, 240, 200), shadow=sh, scale=2)]
             h = 14 + sum(r.height for r in rows) + 4 * (len(rows) - 1) + 10
             lay.alpha_composite(Image.new('RGBA', (360, h), (20, 14, 22, 190)), (0, 58))
@@ -288,10 +292,15 @@ class Overlay:
                 y += r.height + 4
             d = ImageDraw.Draw(lay)
             d.fontmode = '1'
-            sub = wrap(f"Episode {o['ep']} · {o['ep_title']}", 296)
+            if not o.get('ep'):
+                # Season 2 has no episodes: the panel says when the next visitor comes in
+                head, sub = o.get('panel', ('A new visitor every night', 'Timeslip Ramen · Season 2'))
+                sub = wrap(sub, 296)
+            else:
+                sub = wrap(f"Episode {o['ep']} · {o['ep_title']}", 296)
+                head = 'More in the full episode ▶'
             y0, y1 = 424, 424 + 16 + 22 + 19 * len(sub) + 8
             panel(d, 20, y0, 340, y1, (30, 22, 30, 236), (238, 224, 194, 255), (96, 72, 62, 255))
-            head = 'More in the full episode ▶'
             d.text(((360 - text_w(head)) // 2, y0 + 12), head, font=FONT, fill=CREAM)
             y = y0 + 34
             for line in sub:

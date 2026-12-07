@@ -1,0 +1,20 @@
+# Season 2 · Short 47
+@weather snow
+@music paper_lantern
+@present gen:6 kon:2 mika:1
+@tails 2
+@kasa
+@zashiki
+> prop notebook seat=1 dx=-12
+> enter toshigami 4 from=shrine speed=35
+> wait 0.3
+> short 47 start
+toshigami: Every New Year I visit every house in Japan.
+toshigami: They leave me pine and rice cakes, and go to bed.
+haru: Ozōni, then. New Year soup. [w:ozoni]
+> serve toshigami ozoni 1.0
+toshigami: ...Nobody has ever made me dinner.
+> cho eye=wink
+toshigami: This house will have a very good year.
+> short 47 end
+> wait 2
